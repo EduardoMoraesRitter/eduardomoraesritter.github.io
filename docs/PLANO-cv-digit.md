@@ -26,5 +26,5 @@ Ficam de fora, porque o Eduardo não confirmou: Alteryx, Microsoft Fabric, Azure
 - [x] CV EN (`src/pages/cv/index.astro`) e CV PT (`src/pages/cv/pt.astro`): linha "Data Analytics & Governance" nas habilidades; o termo solto "Analytics Dashboards" saiu, porque a linha nova diz as ferramentas
 - [x] Gerar os três PDFs e conferir: Power BI, Qlik, Excel, dbt, Power Query, regras de validação, linhagem, Glue Data Catalog, Unity Catalog e Dataplex aparecem no texto dos três. Prints em [`cv-digit-prints-2026-11-27.png`](cv-digit-prints-2026-11-27.png)
 - [x] Erro antigo achado e corrigido: os PDFs do CV EN e do CV PT publicados em 14/11 foram gerados sem a folha de estilo (Times New Roman, menu "EN | PT" impresso, 4 páginas). Os novos saem com o estilo certo, em 2 páginas
-- [ ] Commitar, subir e conferir no ar
+- [x] Commitar, subir e conferir no ar: commit `946b375`; os três PDFs baixados do site são idênticos aos gerados (27/11/2026)
 - [ ] Pendente do Eduardo: dizer em qual empresa usou cada ferramenta, se a Ines pedir evidência por projeto
