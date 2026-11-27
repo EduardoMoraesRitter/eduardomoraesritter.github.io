@@ -28,5 +28,5 @@ desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
 - [x] Gerar o PDF novo em `public/cv-files/Eduardo-Ritter-Europass-EN.pdf`: 3 páginas (antes 4), fontes ArialMT e Arial-BoldMT, número da página no rodapé
 - [x] Comparar os prints lado a lado: [`p1`](europass-efsa-comparacao-p1-2026-11-27.png) e [`p2-p3`](europass-efsa-comparacao-p2-p3-2026-11-27.png). Medido: mesmo recuo do texto do modelo (39 pt), mesmas fontes e tamanhos (nome 16 pt, título 11 pt, texto 10 pt, datas 9 pt). Corrigido: o nome ficava 14 pt mais baixo que no modelo
 - [x] Commitar, subir e conferir o PDF no ar: commit `2ef07de`; o PDF baixado do site é idêntico ao gerado (27/11/2026)
-- [x] Níveis CEFR do inglês: B2 nas cinco habilidades (resposta do Eduardo, 27/11/2026)
+- [x] Níveis CEFR do inglês (respostas do Eduardo, 27/11/2026): compreensão (Listening, Reading) B2; fala (Spoken production, Spoken interaction) e escrita B1
 - [x] Segunda comparação, página por página ([`todas as páginas`](europass-efsa-comparacao-todas-2026-11-27.png)). Corrigido: páginas 2 e 3 começavam em 40 pt e o modelo começa perto de 12 pt (margem de cima 14 mm → 7 mm); faltava a linha azul abaixo de "Listening / Reading" na tabela de idiomas
