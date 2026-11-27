@@ -1,0 +1,31 @@
+# Plano: Europass (inglês) no padrão do modelo EFSA (27/11/2026)
+
+Pedido do Eduardo: mudar o Europass em inglês
+(https://eduardomoraesritter.github.io/cv-files/Eduardo-Ritter-Europass-EN.pdf) para seguir o padrão de
+`Downloads\EFSA Recommended CV Template.pdf`, tirar print e comparar.
+
+Nota: uma tentativa anterior, no mesmo dia, usou outro PDF como modelo (um "ebook", não um currículo). Ela foi
+desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
+
+## O que o modelo usa (medido com PyMuPDF e nos prints)
+
+| Item | Modelo EFSA | Europass antes |
+|---|---|---|
+| Fonte | Arial (Regular, Bold, Italic) | Segoe UI |
+| Cabeçalho | Faixa azul-clara `#f4f9fc` com logo Europass à direita; nome em cinza `#565656`, 16 pt; linha azul; dados pessoais em linha com separador | Sem faixa; nome preto 22 pt; dados em lista de duas colunas |
+| Título de seção | Ponto azul à esquerda, maiúsculas, negrito, 11 pt, linha `#519ccb` embaixo | Coluna própria à esquerda, azul `#003399` |
+| Ordem | Position, About me, Education, Work experience, Language skills, Certifications | Personal info, Work, Education, Personal skills |
+| About me | Parágrafo em terceira pessoa, justificado | Não tinha |
+| Educação e certificados | Linha pequena cinza (datas, lugar) + nome em negrito + instituição, separados por linha azul | Data em coluna à esquerda |
+| Trabalho | `CARGO – EMPRESA – datas`; subprojetos `[datas] papel / projeto / cliente` em negrito; marcadores | Data em coluna à esquerda |
+| Idiomas | Tabela CEFR (compreensão, fala, escrita), primeira linha com fundo claro | Texto corrido |
+| Rodapé | Número da página à direita | Sem número |
+
+## Itens
+
+- [x] Renderizar o modelo e o Europass atual em imagem e medir fontes, cores e posições
+- [x] Reescrever `src/pages/cv/europass.astro` no padrão EFSA, sem inventar dados (sem data de nascimento, gênero, cidade da Deloitte nem datas por projeto). Novo: "About me" em terceira pessoa, montado só com fatos que já estavam no currículo; BrandLovrs e XP agrupados como no modelo (`[datas] cargo`); "Honours and awards" no estilo de "Certifications"
+- [x] Gerar o PDF novo em `public/cv-files/Eduardo-Ritter-Europass-EN.pdf`: 3 páginas (antes 4), fontes ArialMT e Arial-BoldMT, número da página no rodapé
+- [x] Comparar os prints lado a lado: [`p1`](europass-efsa-comparacao-p1-2026-11-27.png) e [`p2-p3`](europass-efsa-comparacao-p2-p3-2026-11-27.png). Medido: mesmo recuo do texto do modelo (39 pt), mesmas fontes e tamanhos (nome 16 pt, título 11 pt, texto 10 pt, datas 9 pt). Corrigido: o nome ficava 14 pt mais baixo que no modelo
+- [ ] Commitar, subir e conferir o PDF no ar
+- [ ] Pendente do Eduardo (já estava aberto): níveis CEFR do inglês, marcados em amarelo no PDF

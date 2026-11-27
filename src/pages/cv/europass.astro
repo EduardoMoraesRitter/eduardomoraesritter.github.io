@@ -1,5 +1,11 @@
 ---
-// Europass-style CV (EU standard layout). Print to PDF from the browser (A4).
+// Europass CV in the layout of the EFSA recommended CV template (A4). Print to PDF from the browser.
+// The EU flag is drawn here: 12 gold stars on a circle.
+const stars = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * Math.PI) / 6;
+  return { x: 30 + 12 * Math.sin(a), y: 20 - 12 * Math.cos(a) };
+});
+const star = 'M0,-2.2 L0.65,-0.7 L2.1,-0.7 L0.95,0.25 L1.35,1.8 L0,0.9 L-1.35,1.8 L-0.95,0.25 L-2.1,-0.7 L-0.65,-0.7 Z';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -12,235 +18,244 @@
 <body>
   <main class="eu">
     <header class="eu-top">
-      <p class="eu-kicker">Europass · Curriculum Vitae</p>
+      <div class="eu-logo" aria-label="europass">
+        <svg viewBox="0 0 60 40" width="62" height="41" aria-hidden="true">
+          <rect width="60" height="40" fill="#164194" />
+          {stars.map((s) => <path d={star} transform={`translate(${s.x.toFixed(2)} ${s.y.toFixed(2)})`} fill="#ffed00" />)}
+        </svg>
+        <span>europass</span>
+      </div>
       <h1>Eduardo Moraes Ritter</h1>
+      <div class="eu-personal">
+        <p><b>Nationality:</b> Brazilian</p>
+        <p><b>Telephone:</b> +55 (11) 96776-5407</p>
+        <p><b>Email address:</b> <a href="mailto:eduardo.moraes.ritter@gmail.com">eduardo.moraes.ritter@gmail.com</a></p>
+      </div>
+      <div class="eu-personal">
+        <p><b>Address:</b> Brazil</p>
+        <p><b>Websites:</b> <a href="https://linkedin.com/in/eduardomoraesritter">linkedin.com/in/eduardomoraesritter</a> | <a href="https://github.com/EduardoMoraesRitter">github.com/EduardoMoraesRitter</a></p>
+      </div>
     </header>
 
     <section class="eu-block">
-      <h2>Personal information</h2>
-      <dl>
-        <dt>Name</dt><dd>Eduardo Moraes Ritter</dd>
-        <dt>Nationality</dt><dd>Brazilian</dd>
-        <dt>Address</dt><dd>Brazil</dd>
-        <dt>Telephone</dt><dd>+55 (11) 96776-5407</dd>
-        <dt>Email</dt><dd><a href="mailto:eduardo.moraes.ritter@gmail.com">eduardo.moraes.ritter@gmail.com</a></dd>
-        <dt>Websites</dt><dd><a href="https://linkedin.com/in/eduardomoraesritter">linkedin.com/in/eduardomoraesritter</a> · <a href="https://github.com/EduardoMoraesRitter">github.com/EduardoMoraesRitter</a></dd>
-      </dl>
+      <h2>Position <span class="eu-position">Applied AI Engineer</span></h2>
+    </section>
+
+    <section class="eu-block">
+      <h2>About me</h2>
+      <p class="eu-about">Eduardo is an Applied AI Engineer at Deloitte. He works in a forward-deployed model: he joins the client's team and takes AI solutions from discovery and architecture to production. He has worked in software since 2010 and in conversational AI since 2017. His core expertise is generative AI and LLM systems: RAG, GraphRAG with knowledge graphs, multi-agent architectures, LLM evaluation (LLM-as-Judge) and fine-tuning (LoRA), on Google Cloud (Gemini Enterprise for Customer Experience, Agent Studio, Agent Development Kit) and AWS. He codes in Python, TypeScript, Golang and Rust. Before Deloitte, he was Staff AI Engineer at Contabilizei, where AI automation raised conversion rates by over 70%, and Head of AI at BrandLovrs, where he led the AI strategy and six AI projects. He founded Hooman, a conversational AI company that delivered chatbots for Hyundai, Renault, Itaú, Gol and Visa. He works directly with clients and across sales, product and engineering teams. Eduardo holds an MBA in Technology for Business (AI, Data Science and Big Data) from PUCRS and completed the Stanford LLM Program. He was a Global Winner of the NASA Space Apps Challenge.</p>
+    </section>
+
+    <section class="eu-block eu-edu">
+      <h2>Education and training</h2>
+      <div class="eu-entry">
+        <p class="eu-meta">2025 – Current · Remote programme (U.S.-based)</p>
+        <p class="eu-title">Specialisation in Information Technology</p>
+        <p class="eu-org">BYU–Pathway Worldwide</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">2025 · Stanford, California, USA</p>
+        <p class="eu-title">Large Language Models for Business with Python (LLM Program)</p>
+        <p class="eu-org">Stanford University</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">2024 · São Paulo, Brazil</p>
+        <p class="eu-title">Postgraduate specialisation in Golang</p>
+        <p class="eu-org">Full Cycle</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">2020 – 2021 · Porto Alegre, Brazil</p>
+        <p class="eu-title">MBA in Technology for Business: AI, Data Science &amp; Big Data</p>
+        <p class="eu-org">PUCRS</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">2012 – 2015 · São Paulo, Brazil</p>
+        <p class="eu-title">Bachelor of Science in Database Technology</p>
+        <p class="eu-org">Faculdade Impacta Tecnologia</p>
+      </div>
     </section>
 
     <section class="eu-block">
       <h2>Work experience</h2>
 
-      <article class="eu-item">
-        <p class="eu-dates">2026 – Present</p>
-        <div>
-          <h3>Applied AI Engineer</h3>
-          <p class="eu-employer">Deloitte · Sector: professional services and consulting</p>
-          <ul>
-            <li>Applied AI engineering with a forward-deployed model: I work inside the client's team, from discovery and architecture to production.</li>
-            <li><strong>EDP (energy):</strong> built an internal social media management system with comment analysis, to monitor and analyse conversations about the company.</li>
-            <li><strong>Nós:</strong> built a multi-agent system for task management, covering monitoring tasks, tracking of residential accounts and electrical and internet installations.</li>
-            <li><strong>Sonai (telecommunications):</strong> delivered several telecommunications projects and products on Google Cloud, using Gemini Enterprise for Customer Experience (GECX) and its Customer Experience Agent Studio for conversational agents, plus the Agent Development Kit for multi-agent architectures.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Applied AI Engineer – Deloitte</b> – 2026 – Current</p>
+        <p class="eu-intro">Applied AI engineering with a forward-deployed model: working inside the client's team, from discovery and architecture to production.</p>
+        <p class="eu-project">Applied AI Engineer | Social media management and comment analysis | EDP (energy)</p>
+        <ul><li>Built an internal social media management system with comment analysis, to monitor and analyse conversations about the company.</li></ul>
+        <p class="eu-project">Applied AI Engineer | Multi-agent task management | Nós</p>
+        <ul><li>Built a multi-agent system for task management, covering monitoring tasks, tracking of residential accounts and electrical and internet installations.</li></ul>
+        <p class="eu-project">Applied AI Engineer | Telecommunications projects and products | Sonai (telecommunications)</p>
+        <ul><li>Delivered several telecommunications projects and products on Google Cloud, using Gemini Enterprise for Customer Experience (GECX) and its Customer Experience Agent Studio for conversational agents, plus the Agent Development Kit for multi-agent architectures.</li></ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">06/2025 – 06/2026</p>
-        <div>
-          <h3>Staff AI Engineer</h3>
-          <p class="eu-employer">Contabilizei · Sector: digital accounting platform for entrepreneurs and SMBs</p>
-          <ul>
-            <li>Designed and implemented generative AI solutions to improve customer experience in sales and onboarding.</li>
-            <li>Built intelligent automation flows for client registration and support, using LLMs and conversational AI.</li>
-            <li>Raised conversion rates by over 70% and reduced manual intervention through automation.</li>
-            <li>Worked with sales, product and engineering teams to align AI models with business KPIs.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Staff AI Engineer – Contabilizei</b> – 06/2025 – 06/2026</p>
+        <ul>
+          <li>Designed and implemented generative AI solutions to improve customer experience in sales and onboarding.</li>
+          <li>Built intelligent automation flows for client registration and support, using LLMs and conversational AI.</li>
+          <li>Raised conversion rates by over 70% and reduced manual intervention through automation.</li>
+          <li>Worked with sales, product and engineering teams to align AI models with business KPIs.</li>
+        </ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">01/2024 – 07/2025</p>
-        <div>
-          <h3>Head of AI</h3>
-          <p class="eu-employer">BrandLovrs · Sector: creator economy, connecting brands and content creators</p>
-          <ul>
-            <li>Led the company's AI transformation, making AI the foundation of its ecosystem.</li>
-            <li>Designed and deployed LLM-based recommendation engines and multimodal data pipelines.</li>
-            <li>Improved creator-brand matching and platform engagement by 40%.</li>
-            <li>Oversaw 6 AI-driven projects across marketing and analytics.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>BrandLovrs</b> – 01/2023 – 07/2025</p>
+        <p class="eu-project">[01/2024 – 07/2025] Head of AI</p>
+        <ul>
+          <li>Led the company's AI transformation, making AI the foundation of its ecosystem.</li>
+          <li>Designed and deployed LLM-based recommendation engines and multimodal data pipelines.</li>
+          <li>Improved creator-brand matching and platform engagement by 40%.</li>
+          <li>Oversaw 6 AI-driven projects across marketing and analytics.</li>
+        </ul>
+        <p class="eu-project">[01/2023 – 12/2023] Staff AI Engineer</p>
+        <ul>
+          <li>Designed AI architectures and data pipelines for the recommendation systems.</li>
+          <li>Built ETL and ML workflows on AWS Lambda, Glue and Redshift.</li>
+          <li>Created custom ML models in TensorFlow and Scikit-learn, improving personalisation by 25%.</li>
+        </ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">01/2023 – 12/2023</p>
-        <div>
-          <h3>Staff AI Engineer</h3>
-          <p class="eu-employer">BrandLovrs</p>
-          <ul>
-            <li>Designed AI architectures and data pipelines for the recommendation systems.</li>
-            <li>Built ETL and ML workflows on AWS Lambda, Glue and Redshift.</li>
-            <li>Created custom ML models in TensorFlow and Scikit-learn, improving personalisation by 25%.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>XP Inc.</b> – 09/2019 – 12/2022</p>
+        <p class="eu-project">[01/2022 – 12/2022] Senior Data Scientist</p>
+        <ul>
+          <li>Built machine learning and data pipelines in Databricks to improve customer experience and reduce operating costs.</li>
+          <li>Developed ML models in Spark and TensorFlow to categorise and prioritise customer requests.</li>
+          <li>Improved data ingestion by 30% using Airflow and Azure Data Factory.</li>
+        </ul>
+        <p class="eu-project">[09/2019 – 12/2021] Senior Engineer – Chatbot</p>
+        <ul>
+          <li>Led the development of the company's first internal chatbot, on IBM Watson and AWS Lambda.</li>
+          <li>Reduced human support requests by 25% and response time by 50%.</li>
+          <li>Integrated the chatbot into WhatsApp and Alexa.</li>
+        </ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">01/2022 – 12/2022</p>
-        <div>
-          <h3>Senior Data Scientist</h3>
-          <p class="eu-employer">XP Inc. · Sector: financial services and investment platform</p>
-          <ul>
-            <li>Built machine learning and data pipelines in Databricks to improve customer experience and reduce operating costs.</li>
-            <li>Developed ML models in Spark and TensorFlow to categorise and prioritise customer requests.</li>
-            <li>Improved data ingestion by 30% using Airflow and Azure Data Factory.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Founder &amp; Chatbot Engineer – Hooman</b> – 2017 – 2019</p>
+        <ul><li>Founded a conversational AI company that delivered chatbots for brands such as Hyundai, Renault, Itaú, Gol and Visa.</li></ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">09/2019 – 12/2021</p>
-        <div>
-          <h3>Senior Engineer – Chatbot</h3>
-          <p class="eu-employer">XP Inc.</p>
-          <ul>
-            <li>Led the development of the company's first internal chatbot, on IBM Watson and AWS Lambda.</li>
-            <li>Reduced human support requests by 25% and response time by 50%.</li>
-            <li>Integrated the chatbot into WhatsApp and Alexa.</li>
-          </ul>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Software Engineer &amp; BI Developer – Grupo Abril / BSI / UNOUS / Ipiranga</b> – 2014 – 2017</p>
+        <ul><li>Database and web solutions in C#, ASP.NET and SQL Server; client tools and internal workflows.</li></ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">2017 – 2019</p>
-        <div>
-          <h3>Founder &amp; Chatbot Engineer</h3>
-          <p class="eu-employer">Hooman · Sector: conversational AI</p>
-          <p>Founded a conversational AI company that delivered chatbots for brands such as Hyundai, Renault, Itaú, Gol and Visa.</p>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Co-founder &amp; Web Developer – Agência Lorem</b> – 2012 – 2013</p>
+        <ul><li>Marketing and e-commerce platforms in HTML, CSS, JavaScript and PHP.</li></ul>
+      </div>
 
-      <article class="eu-item">
-        <p class="eu-dates">2014 – 2017</p>
-        <div>
-          <h3>Software Engineer &amp; BI Developer</h3>
-          <p class="eu-employer">Grupo Abril / BSI / UNOUS / Ipiranga</p>
-          <p>Database and web solutions in C#, ASP.NET and SQL Server; client tools and internal workflows.</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2012 – 2013</p>
-        <div>
-          <h3>Co-founder &amp; Web Developer</h3>
-          <p class="eu-employer">Agência Lorem</p>
-          <p>Marketing and e-commerce platforms in HTML, CSS, JavaScript and PHP.</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2010 – 2011</p>
-        <div>
-          <h3>Junior Programmer</h3>
-          <p class="eu-employer">DN4 Tecnologia</p>
-          <p>Database and web solutions in C#, ASP.NET and SQL Server.</p>
-        </div>
-      </article>
+      <div class="eu-job">
+        <p class="eu-job-head"><b>Junior Programmer – DN4 Tecnologia</b> – 2010 – 2011</p>
+        <ul><li>Database and web solutions in C#, ASP.NET and SQL Server.</li></ul>
+      </div>
     </section>
 
     <section class="eu-block">
-      <h2>Education and training</h2>
-
-      <article class="eu-item">
-        <p class="eu-dates">2025 – Present</p>
-        <div>
-          <h3>Specialisation in Information Technology</h3>
-          <p class="eu-employer">BYU–Pathway Worldwide · Remote programme (U.S.-based)</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2025</p>
-        <div>
-          <h3>Large Language Models for Business with Python (LLM Program)</h3>
-          <p class="eu-employer">Stanford University · Stanford, California, USA</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2024</p>
-        <div>
-          <h3>Postgraduate specialisation in Golang</h3>
-          <p class="eu-employer">Full Cycle · São Paulo, Brazil</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2020 – 2021</p>
-        <div>
-          <h3>MBA in Technology for Business: AI, Data Science &amp; Big Data</h3>
-          <p class="eu-employer">PUCRS · Porto Alegre, Brazil</p>
-        </div>
-      </article>
-
-      <article class="eu-item">
-        <p class="eu-dates">2012 – 2015</p>
-        <div>
-          <h3>Bachelor of Science in Database Technology</h3>
-          <p class="eu-employer">Faculdade Impacta Tecnologia · São Paulo, Brazil · Undergraduate degree</p>
-        </div>
-      </article>
+      <h2>Language skills</h2>
+      <p class="eu-lang">Mother tongue(s): <b>PORTUGUESE</b></p>
+      <p class="eu-lang">Other language(s):</p>
+      <table class="eu-cefr">
+        <thead>
+          <tr><th></th><th colspan="2">UNDERSTANDING</th><th colspan="2">SPEAKING</th><th>WRITING</th></tr>
+          <tr class="eu-sub"><td></td><td>Listening</td><td>Reading</td><td>Spoken production</td><td>Spoken interaction</td><td></td></tr>
+        </thead>
+        <tbody>
+          <tr class="eu-first"><th>ENGLISH</th><td colspan="5"><span class="eu-todo">CEFR levels to confirm (e.g. C1)</span> · working proficiency in all five skills</td></tr>
+        </tbody>
+      </table>
+      <p class="eu-levels">Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>
     </section>
 
     <section class="eu-block">
-      <h2>Personal skills</h2>
-      <dl>
-        <dt>Mother tongue</dt><dd>Portuguese</dd>
-        <dt>Other languages</dt><dd>English · <span class="eu-todo">[CEFR level to confirm, e.g. C1]</span> · working proficiency in listening, reading, speaking and writing</dd>
-        <dt>Communication and interpersonal skills</dt><dd>Works directly with clients as a forward-deployed engineer, putting AI inside the customer's process. Works across sales, product and engineering teams.</dd>
-        <dt>Organisational and managerial skills</dt><dd>Led the AI strategy and six AI projects as Head of AI at BrandLovrs.</dd>
-        <dt>Job-related skills</dt><dd>Generative AI and LLM systems: RAG, GraphRAG (knowledge graphs), multi-agent architectures, LLM evaluation (LLM-as-Judge), fine-tuning (LoRA). Data pipelines and recommendation systems.</dd>
-        <dt>Digital skills</dt><dd>Python, TypeScript, Golang, Rust; Google Cloud (Gemini Enterprise Agent Platform, Cloud Run, BigQuery, Pub/Sub), GECX and Customer Experience Agent Studio, Agent Studio, LangGraph, Agent Development Kit (ADK), MCP; AWS (Lambda, Glue, Redshift); Neo4j and Cypher; SQL and PostgreSQL; Docker, Terraform, GitHub Actions.</dd>
-        <dt>Additional information</dt><dd>
-          Global Winner, NASA Space Apps Challenge (Galactic Impact).<br />
-          Top 50 Innovators in AI, IBM Behind the Code Marathon.<br />
-          Honorable Mention, São Paulo City Council.
-        </dd>
-      </dl>
+      <h2>Digital skills</h2>
+      <div class="eu-entry">
+        <p class="eu-meta">Generative AI and LLM systems</p>
+        <p class="eu-text">RAG, GraphRAG (knowledge graphs), multi-agent architectures, LLM evaluation (LLM-as-Judge), fine-tuning (LoRA); data pipelines and recommendation systems.</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">Languages, cloud and tools</p>
+        <p class="eu-text">Python, TypeScript, Golang, Rust; Google Cloud (Gemini Enterprise Agent Platform, Cloud Run, BigQuery, Pub/Sub), GECX and Customer Experience Agent Studio, Agent Studio, LangGraph, Agent Development Kit (ADK), MCP; AWS (Lambda, Glue, Redshift); Neo4j and Cypher; SQL and PostgreSQL; Docker, Terraform, GitHub Actions.</p>
+      </div>
+    </section>
+
+    <section class="eu-block">
+      <h2>Honours and awards</h2>
+      <div class="eu-entry">
+        <p class="eu-meta">NASA Space Apps Challenge</p>
+        <p class="eu-title">Global Winner (Galactic Impact)</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">IBM Behind the Code Marathon</p>
+        <p class="eu-title">Top 50 Innovators in AI</p>
+      </div>
+      <div class="eu-entry">
+        <p class="eu-meta">São Paulo City Council</p>
+        <p class="eu-title">Honorable Mention</p>
+      </div>
     </section>
   </main>
 </body>
 </html>
 
 <style>
-  @page { size: A4; margin: 14mm 16mm; }
-  :global(body) { margin: 0; background: #fff; color: #1a1a1a; font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; }
-  .eu { max-width: 180mm; margin: 0 auto; padding: 24px 0; }
-  .eu-top { border-bottom: 3px solid #003399; padding-bottom: 10px; margin-bottom: 14px; }
-  .eu-kicker { margin: 0; color: #003399; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
-  h1 { margin: 4px 0 0; font-size: 22pt; color: #111; }
-  .eu-block { display: grid; grid-template-columns: 52mm 1fr; column-gap: 8mm; padding: 10px 0; border-top: 1px solid #d5d9e6; }
-  .eu-block > h2 { grid-column: 1; margin: 0; font-size: 10pt; color: #003399; text-transform: uppercase; letter-spacing: .05em; }
-  .eu-block > :not(h2) { grid-column: 2; }
-  dl { display: grid; grid-template-columns: 42mm 1fr; gap: 4px 6px; margin: 0; }
-  dt { font-weight: 600; color: #333; }
-  dd { margin: 0; }
-  a { color: #003399; text-decoration: none; }
-  .eu-item { display: grid; grid-template-columns: 30mm 1fr; column-gap: 4mm; padding: 0 0 10px; }
-  .eu-item:last-child { padding-bottom: 0; }
-  .eu-dates { margin: 0; color: #555; font-size: 9.5pt; font-variant-numeric: tabular-nums; }
-  h3 { margin: 0; font-size: 11pt; color: #111; }
-  .eu-employer { margin: 1px 0 4px; color: #003399; font-size: 9.5pt; }
-  ul { margin: 0; padding-left: 16px; }
-  li { margin: 0 0 2px; }
+  /* Layout of the EFSA recommended CV template: Arial, light blue header band, blue dot and rule under each heading. */
+  @page { size: A4; margin: 14mm 0 16mm; @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #000; margin-right: 5mm; } }
+  @page :first { margin-top: 0; }
+  :global(body) { margin: 0; background: #fff; color: #404040; font: 10pt/1.3 Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .eu { max-width: 210mm; margin: 0 auto; }
   p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  b { color: #000; }
+
+  .eu-top { position: relative; background: #f4f9fc; padding: 17mm 6mm 7mm 4.6mm; margin-bottom: 4mm; }
+  .eu-logo { position: absolute; top: 6.5mm; right: 4mm; display: flex; align-items: center; gap: 4mm; }
+  .eu-logo span { color: #6f2c91; font: bold 26pt/1 Arial, sans-serif; letter-spacing: -.02em; }
+  h1 { margin: 0 0 3mm; padding-bottom: 3.5mm; border-bottom: 1.2px solid #4d9acb; color: #565656; font-size: 16pt; }
+  .eu-personal { display: flex; flex-wrap: wrap; column-gap: 8mm; row-gap: 1mm; margin: 0 0 2mm; color: #404040; }
+  .eu-personal p + p { border-left: 1px solid #8c8c8c; padding-left: 3mm; }
+
+  .eu-block { padding: 0 4mm 0 9.6mm; margin-top: 3.5mm; }
+  .eu-block > h2 { position: relative; margin: 0 0 2.5mm; padding: 0 0 1mm 4.2mm; border-bottom: 1.2px solid #519ccb; color: #000; font-size: 11pt; text-transform: uppercase; break-after: avoid; }
+  .eu-block > h2::before { content: ''; position: absolute; left: -5mm; top: 1.6mm; width: 2.2mm; height: 2.6mm; border-radius: 50%; background: #519ccb; }
+  .eu-position { color: #565656; font-weight: normal; text-transform: none; font-size: 10pt; }
+  .eu-block > :not(h2) { margin-left: 4.2mm; }
+  .eu-about { color: #000; text-align: justify; }
+
+  .eu-entry { padding: 0 0 1.6mm; margin-bottom: 1.6mm; border-bottom: 1.2px solid #519ccb; break-inside: avoid; }
+  .eu-meta { color: #575757; font-size: 9pt; }
+  .eu-title { color: #404040; font-weight: bold; font-size: 11pt; }
+  .eu-edu .eu-title { text-transform: uppercase; }
+  .eu-org, .eu-text { color: #404040; font-size: 10.5pt; }
+  .eu-text { font-size: 10pt; text-align: justify; }
+
+  .eu-job { margin-bottom: 3.5mm; color: #565656; }
+  .eu-job-head { color: #565656; font-size: 9pt; text-transform: uppercase; }
+  .eu-job-head b { color: #565656; font-size: 10pt; }
+  .eu-intro { margin-top: .8mm; text-align: justify; }
+  .eu-project { margin-top: 1.4mm; color: #565656; font-weight: bold; break-after: avoid; }
+  ul { margin: .6mm 0 0; padding-left: 7mm; }
+  li { margin: 0; text-align: justify; }
+
+  .eu-lang { margin-bottom: 1.6mm; color: #000; }
+  .eu-lang b { font-size: 9pt; }
+  .eu-cefr { width: calc(100% - 4.2mm); border-collapse: collapse; color: #010302; text-align: center; }
+  .eu-cefr thead tr:first-child th { padding: 0 0 1.2mm; font-size: 11pt; }
+  .eu-cefr thead tr:first-child, .eu-cefr tbody tr { border-bottom: 1.2px solid #519ccb; }
+  .eu-sub td { padding: 1.5mm 0 1.2mm; font-size: 9pt; }
+  .eu-cefr tbody th { padding: 1.5mm 2mm; font-size: 9pt; }
+  .eu-cefr tbody td { font-size: 9pt; }
+  .eu-first { background: #f4f9fc; }
+  .eu-levels { margin-top: 1mm; color: #000; font-size: 8pt; font-style: italic; }
   .eu-todo { background: #fff3c4; padding: 0 3px; }
-  @media print { .eu { padding: 0; } a { color: inherit; } }
+
+  @media screen { .eu { padding-bottom: 16mm; } }
   @media (max-width: 640px) {
-    .eu-block { grid-template-columns: 1fr; }
-    .eu-block > h2, .eu-block > :not(h2) { grid-column: 1; }
-    dl { grid-template-columns: 1fr; }
-    .eu-item { grid-template-columns: 1fr; }
+    .eu-top { padding-top: 26mm; }
+    .eu-personal { flex-direction: column; }
+    .eu-personal p + p { border-left: 0; padding-left: 0; }
+    .eu-cefr { font-size: 8pt; }
   }
 </style>
