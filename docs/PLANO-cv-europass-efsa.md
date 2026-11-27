@@ -27,5 +27,5 @@ desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
 - [x] Reescrever `src/pages/cv/europass.astro` no padrão EFSA, sem inventar dados (sem data de nascimento, gênero, cidade da Deloitte nem datas por projeto). Novo: "About me" em terceira pessoa, montado só com fatos que já estavam no currículo; BrandLovrs e XP agrupados como no modelo (`[datas] cargo`); "Honours and awards" no estilo de "Certifications"
 - [x] Gerar o PDF novo em `public/cv-files/Eduardo-Ritter-Europass-EN.pdf`: 3 páginas (antes 4), fontes ArialMT e Arial-BoldMT, número da página no rodapé
 - [x] Comparar os prints lado a lado: [`p1`](europass-efsa-comparacao-p1-2026-11-27.png) e [`p2-p3`](europass-efsa-comparacao-p2-p3-2026-11-27.png). Medido: mesmo recuo do texto do modelo (39 pt), mesmas fontes e tamanhos (nome 16 pt, título 11 pt, texto 10 pt, datas 9 pt). Corrigido: o nome ficava 14 pt mais baixo que no modelo
-- [ ] Commitar, subir e conferir o PDF no ar
+- [x] Commitar, subir e conferir o PDF no ar: commit `2ef07de`; o PDF baixado do site é idêntico ao gerado (27/11/2026)
 - [ ] Pendente do Eduardo (já estava aberto): níveis CEFR do inglês, marcados em amarelo no PDF
