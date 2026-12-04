@@ -52,3 +52,22 @@ Dependem de resposta do Eduardo (sim, com empresa e projeto; ou não):
 Lacunas reais, sem preencher com uso pessoal:
 - [ ] #9 Avaliação de tradução automática (BLEU, ROUGE, BERTScore): sem experiência profissional relatada
 - [ ] #13 Linguística de corpus: sem experiência profissional relatada (ver o item de dados rotulados acima)
+
+## Estado em 04/12/2026, depois dos ajustes de hoje (leitura minha, não da avaliação)
+
+Evidenciados: 8 (#3, #4, #6, #7, #8, #11, #12, #16). Parciais: 9 (#1, #2, #5, #10, #14, #15, #17, #18, #19). Lacunas: 2 (#9, #13). Antes: 7, 10 e 2.
+
+Mudaram hoje: #8 (Scrum e Kanban desde 2014), #6 (LangChain e LlamaIndex no curso de Stanford), #1 em parte (PyTorch no curso da Alura, como estudo), #14 em parte (medição de embeddings na BrandLovrs), #19 em parte (viés e ética no curso da Alura).
+
+### Rascunho para o Eduardo confirmar ou corrigir (nada disso está no CV)
+
+Hipóteses montadas a partir do que já está no CV e do que o Eduardo disse ("a maioria na BrandLovrs e na XP"). Cada linha precisa de sim ou não.
+
+- [ ] XP, Senior Data Scientist (2022): Pandas e NumPy na preparação de dados; classificação de solicitações de clientes com Scikit-learn (SVM, Random Forest, Naive Bayes, gradient boosting?); NLP com spaCy ou NLTK no texto das solicitações?
+- [ ] XP (2022): Databricks como lakehouse ou data lake? Hive ou Spark SQL?
+- [ ] BrandLovrs (2023–2025): PyTorch ou Hugging Face para embeddings; ranking e similaridade (k-NN ou busca vetorial) no casamento entre criadores e marcas; redes neurais?
+- [ ] R, Pig, Cassandra, HBase, D3, ggplot: profissional, estudo ou não usou?
+- [ ] MLOps: versionamento de modelos, registry, monitoramento de drift, retreinamento: em qual empresa e com qual ferramenta (MLflow no Databricks?)
+- [ ] EU AI Act ou avaliação formal de risco de IA (por exemplo, treinamento interno na Deloitte)?
+- [ ] Fairness, SHAP, LIME: usou em projeto?
+- [ ] OWASP LLM Top 10 e gestão de segredos (Secret Manager, Key Vault)?
