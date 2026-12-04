@@ -28,3 +28,27 @@ Ficam de fora, porque o Eduardo não confirmou: Alteryx, Microsoft Fabric, Azure
 - [x] Erro antigo achado e corrigido: os PDFs do CV EN e do CV PT publicados em 14/11 foram gerados sem a folha de estilo (Times New Roman, menu "EN | PT" impresso, 4 páginas). Os novos saem com o estilo certo, em 2 páginas
 - [x] Commitar, subir e conferir no ar: commit `946b375`; os três PDFs baixados do site são idênticos aos gerados (27/11/2026)
 - [ ] Pendente do Eduardo: dizer em qual empresa usou cada ferramenta, se a Ines pedir evidência por projeto
+
+## Revisão dos 19 requisitos (avaliação recebida em 04/12/2026)
+
+A avaliação deu 7 evidenciados, 10 parciais e 2 sem evidência. Regra: só entra no CV o que o Eduardo confirmar, com empresa e projeto.
+
+Já resolvidos na versão atual do site (a avaliação parece ter lido uma versão anterior):
+- [x] #8 Ágil: "Scrum and Kanban, since 2014" já está no Europass (o LinkedIn cita os dois na Grupo Abril, 2014)
+- [x] #14 Embeddings: "Measurement of embeddings for creator–brand matching (BrandLovrs)" já está no Europass
+
+Dependem de resposta do Eduardo (sim, com empresa e projeto; ou não):
+- [ ] #1 e #2: R, Pandas, NumPy, spaCy, NLTK, PyTorch/Hugging Face; k-NN, Naive Bayes, SVM, árvores/florestas, redes neurais, gradient boosting. O Eduardo disse que a maioria foi na BrandLovrs e na XP; falta associar cada um a um projeto
+- [ ] #6 LangChain: está no CV em inglês e português, mas não no Europass. Confirmar e levar ao Europass
+- [ ] #10 Hive/Pig e extração de informação (entidades no Watson, análise de comentários da EDP)
+- [ ] #13 Criação e rotulagem de dados de treino: intents, exemplos e entidades no IBM Watson (XP e Hooman). É dado rotulado, não linguística de corpus; só entra se ele confirmar
+- [ ] #14 Ranking e similaridade semântica (BrandLovrs)
+- [ ] #15 Data lake ou lakehouse (Databricks na XP)
+- [ ] #16 OWASP LLM Top 10 e gestão de segredos
+- [ ] #17 EU AI Act e avaliação formal de risco de IA (LGPD não equivale)
+- [ ] #18 MLOps: versionamento de modelos, registry, drift, retreinamento, pipelines de treino
+- [ ] #19 Métricas de fairness, SHAP, LIME
+
+Lacunas reais, sem preencher com uso pessoal:
+- [ ] #9 Avaliação de tradução automática (BLEU, ROUGE, BERTScore): sem experiência profissional relatada
+- [ ] #13 Linguística de corpus: sem experiência profissional relatada (ver o item de dados rotulados acima)
