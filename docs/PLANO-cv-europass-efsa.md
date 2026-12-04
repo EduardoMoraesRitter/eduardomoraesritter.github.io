@@ -52,3 +52,14 @@ Arquivo do Eduardo: `Downloads\Eduardo-Ritter-Europass-EN-Portugal-AI-ML-LGPD-Up
 - [x] Digital skills com o texto do Eduardo (LoRA marcado como "test projects"; Databricks na lista de ferramentas)
 - [x] Mantidos os itens confirmados hoje, que o PDF do Eduardo não tinha por ser anterior: medição de embeddings (BrandLovrs), LGPD desde a XP, Scrum e Kanban desde 2014
 - [x] Conferido: cada frase do "About me" do PDF está na página; 3 páginas
+
+## CVs em inglês e português alinhados ao Europass (04/12/2026)
+
+Pedido do Eduardo: "agora vamos ajustar o que falta". O Europass é a fonte única; os dois CVs recebem o que só estava nele.
+
+- [x] Contato: Portugal, +351 934 622 059, eritter@deloitte.pt (no lugar do telefone e e-mail do Brasil)
+- [x] Deloitte: frase dos agentes em produção com Vertex AI e Databricks e dos dados de clientes alinhados à LGPD
+- [x] Habilidades: LoRA marcado como projeto de teste, como no Europass
+- [x] Habilidades: linha nova de segurança de IA e privacidade (salvaguardas contra prompt injection, revisão de viés, LGPD desde a XP, testes de prompt injection desde a Contabilizei, medição de embeddings na BrandLovrs) e de forma de trabalho (Scrum e Kanban desde 2014)
+- [x] O resumo em primeira pessoa de cada CV fica como está (é o texto do Eduardo, em outro estilo)
+- [x] Os dois CVs passaram de 2 para 3 páginas (cerca de 4 cm na página 3). Testei apertar margem, entrelinha e letra no `src/styles/cv.css`; não mudou o número de páginas, então desfiz e ficou com 3 páginas
