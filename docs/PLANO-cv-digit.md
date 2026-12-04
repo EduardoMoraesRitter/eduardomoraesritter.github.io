@@ -124,4 +124,4 @@ LinkedIn:
 Pedido do Eduardo: o que ele já fez de testes de modelo e evals entra no CV; o resto vira ideia de teste para praticar, no Obsidian.
 
 - [x] Europass, Digital skills: entrada "LLM evaluation and testing" com LLM-as-Judge versionado junto do código (Contabilizei, fonte: LinkedIn), Ragas, DeepEval e Promptfoo no lab pessoal (página `ragas-lab` do site) e testes de prompt injection
-- [ ] Obsidian, `Ideias/`: nota com exercícios para praticar fairness, SHAP e LIME, BLEU/ROUGE/BERTScore, corpus anotado, OWASP LLM Top 10, EU AI Act e NIST AI RMF, MLOps com drift
+- [x] Obsidian, `Ideias/Testes de IA para praticar (requisitos do CV DIGIT).md` (commit f25b72f no vault): nota com exercícios para praticar fairness, SHAP e LIME, BLEU/ROUGE/BERTScore, corpus anotado, OWASP LLM Top 10, EU AI Act e NIST AI RMF, MLOps com drift
