@@ -86,3 +86,19 @@ Não está. Só entra com confirmação do Eduardo:
 - [ ] "Guardrails" e "AI Safety": estão nos CVs em inglês e português, mas não no Europass
 - [ ] MLflow (#18), Hugging Face (#1), Amazon Bedrock ou Azure AI Studio (#6), Kubernetes
 - [x] SageMaker fica de fora: o Eduardo disse que só fez cursos
+
+## Proposta: LGPD como experiência concreta em XP, BrandLovrs e Contabilizei (04/12/2026)
+
+O Eduardo diz que trabalhou com LGPD nas três empresas: levantamentos, documentação, registros, catalogação e organização das equipes, como especialista responsável.
+
+Opinião: vale colocar, desde que cada atividade seja uma que ele fez de fato. É experiência real e ajuda nos requisitos #4 (governança de dados), #16 (segurança) e, em parte, #17 (risco). Não usar o título "DPO" ou "Encarregado" se ele não teve o cargo.
+
+Atividades para ele confirmar por empresa (XP, BrandLovrs, Contabilizei):
+- [ ] Mapeamento e inventário de dados pessoais (quais dados, onde ficam, quem acessa)
+- [ ] Registro das operações de tratamento (art. 37 da LGPD; o equivalente ao RoPA do GDPR)
+- [ ] Relatório de impacto à proteção de dados (RIPD, art. 38; o equivalente ao DPIA do GDPR)
+- [ ] Classificação e catalogação de dados sensíveis
+- [ ] Base legal, consentimento e retenção ou exclusão de dados
+- [ ] Controles de acesso e mascaramento de dados em pipelines e em agentes de IA
+- [ ] Organização e orientação das equipes; ponto de contato com jurídico ou DPO
+- [ ] Resposta a incidentes ou pedidos de titulares
