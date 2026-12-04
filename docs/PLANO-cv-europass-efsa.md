@@ -63,3 +63,15 @@ Pedido do Eduardo: "agora vamos ajustar o que falta". O Europass é a fonte úni
 - [x] Habilidades: linha nova de segurança de IA e privacidade (salvaguardas contra prompt injection, revisão de viés, LGPD desde a XP, testes de prompt injection desde a Contabilizei, medição de embeddings na BrandLovrs) e de forma de trabalho (Scrum e Kanban desde 2014)
 - [x] O resumo em primeira pessoa de cada CV fica como está (é o texto do Eduardo, em outro estilo)
 - [x] Os dois CVs passaram de 2 para 3 páginas (cerca de 4 cm na página 3). Testei apertar margem, entrelinha e letra no `src/styles/cv.css`; não mudou o número de páginas, então desfiz e ficou com 3 páginas
+
+## Cursos e certificados nos dois; espanhol sai (04/12/2026)
+
+Pedido do Eduardo: cursos e certificados no LinkedIn e no Europass; Stanford nos dois; o espanhol sai. Fonte dos dados: LinkedIn (Formação e Certificações), lido em 04/12/2026.
+
+- [x] Europass, formação: DaVinci3, especialização em Data Science (2019–2020)
+- [x] Europass, formação: conteúdo do curso de Stanford (LlamaIndex, LangChain, RAG, fine-tuning, agentes ReAct, LLM safety e benchmarking, LLMs multimodais)
+- [x] Europass, seção nova "Courses and certifications": Claude 101 (Anthropic, 07/2026), NVIDIA Certified Associate (01–05/2024), Alura (2019–2020), Udacity (2017), Coursera (2016–2017)
+- [x] LinkedIn: o LinkedIn já tem todos esses cursos e certificados; tirar o espanhol da seção Idiomas
+- [x] Europass: não tem espanhol; nada a tirar
+- [x] Seção "Courses and certifications" ficou perto do fim, antes de "Honours and awards", como "Certifications" no modelo EFSA. O Europass passou de 3 para 4 páginas
+- [x] Espanhol excluído do LinkedIn em 04/12/2026, pelo Chrome do Eduardo; a seção Idiomas mostra só Inglês (nível avançado)
