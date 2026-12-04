@@ -139,3 +139,11 @@ Falta o Eduardo dizer:
 - [ ] Quais modelos o "LFM3" e a "Cascata" usam
 - [ ] Se o código está no GitHub e pode ter link
 - [x] Eduardo aprovou (04/12/2026): entrou no Europass como seção "Personal projects", com o texto baseado só no que aparece na tela do app (cenários e os dois motores). Sem números, sem nome de modelo e sem link, até ele mandar esses detalhes
+
+## Digital skills reorganizado e projeto Kronos (04/12/2026)
+
+Pedido do Eduardo: "não achei muito bem essa parte do Digital skills" e incluir o fine-tuning com modelos abertos para finanças.
+
+- [x] Digital skills em 8 tópicos, um assunto por linha: AI engineering; Machine learning; LLM evaluation and testing; AI security and data protection; Programming languages; Cloud and platforms; Frameworks, databases and DevOps; Ways of working. Tirei as repetições (segurança aparecia em 3 lugares; embeddings em 2). Nenhum fato novo: tudo já estava no Europass
+- [x] Personal projects: fine-tuning do Kronos (modelo aberto para dados de mercado) com preços de 1 minuto da AAPL, nov/2024 a out/2026, no Kaggle. Fonte: saída do notebook `kronos-treino-niveis` (30/11/2026): 45.140 janelas de treino e 8.580 de validação, separação por data, melhor checkpoint pela perda de validação. Variantes do zero: notebooks `kronos-mini-zerado-*`
+- [ ] Confirmar com o Eduardo que "fine-tuning para finanças pessoais" é o Kronos no Kaggle
