@@ -102,3 +102,19 @@ Atividades para ele confirmar por empresa (XP, BrandLovrs, Contabilizei):
 - [ ] Controles de acesso e mascaramento de dados em pipelines e em agentes de IA
 - [ ] Organização e orientação das equipes; ponto de contato com jurídico ou DPO
 - [ ] Resposta a incidentes ou pedidos de titulares
+
+## Machine learning na XP e recomendação na BrandLovrs (04/12/2026)
+
+Confirmação do Eduardo: "todas essas coisas de machine learning eu usei principalmente na XP, e essa parte de sistema de recomendação foi na BrandLovrs". Antes ele já tinha confirmado a lista (R, Pandas, NumPy, spaCy, NLTK, PyTorch/Hugging Face; k-NN, Naive Bayes, SVM, árvores e florestas, redes neurais, gradient boosting; Hive/Pig; data lake/lakehouse; embeddings, ranking e similaridade; Cassandra/HBase; D3/ggplot).
+
+Europass:
+- [x] XP, Senior Data Scientist: algoritmos clássicos (k-NN, Naive Bayes, SVM, árvores e florestas, gradient boosting, redes neurais) com Pandas, NumPy, Scikit-learn e R
+- [x] XP: NLP no texto das solicitações (spaCy, NLTK); lakehouse no Databricks, Hive e Pig
+- [x] XP: explicabilidade (feature importance, SHAP); MLflow (experimentos e registry), monitoramento de drift e retreinamento
+- [x] XP: aumento do NPS e redução de 20% nas despesas operacionais (do LinkedIn)
+- [x] BrandLovrs: sistema de recomendação com embeddings (PyTorch, Hugging Face), similaridade e ranking (k-NN e busca vetorial), com knowledge graph embaixo (do LinkedIn)
+- [x] Habilidades de dados: R, Pandas, NumPy; Cassandra e HBase; D3.js e ggplot
+- [ ] Não entram ainda: métricas de fairness, OWASP, EU AI Act, BLEU, corpus
+
+LinkedIn:
+- [ ] Mostrar ao Eduardo o texto novo da XP e da BrandLovrs antes de publicar
