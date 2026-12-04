@@ -41,3 +41,14 @@ Fonte: respostas do Eduardo no chat e o LinkedIn dele (lido em 04/12/2026). O Li
 - [x] LGPD desde a XP Inc. e testes de prompt injection em agentes desde a Contabilizei
 - [x] Ágil: Scrum e Kanban desde 2014 (o LinkedIn cita Scrum e Kanban na Grupo Abril, em 2014)
 - [ ] Fica de fora até confirmação: Vertex AI na BrandLovrs, EU AI Act, fairness, SHAP, LIME, MLOps (drift, registry, retreino), tradução automática e BLEU
+
+## PDF editado pelo Eduardo vira a fonte única (04/12/2026)
+
+Arquivo do Eduardo: `Downloads\Eduardo-Ritter-Europass-EN-Portugal-AI-ML-LGPD-Updated.pdf` (feito a partir da versão do site de 27/11 e editado num editor de PDF). O site passa a ser a fonte única: o conteúdo do PDF foi levado para `src/pages/cv/europass.astro`.
+
+- [x] Contato: telefone +351 934 622 059, e-mail eritter@deloitte.pt, endereço Portugal
+- [x] "About me" com o texto do Eduardo
+- [x] Linha de abertura da Deloitte: agentes em produção com Vertex AI e Databricks; dados de clientes alinhados à LGPD
+- [x] Digital skills com o texto do Eduardo (LoRA marcado como "test projects"; Databricks na lista de ferramentas)
+- [x] Mantidos os itens confirmados hoje, que o PDF do Eduardo não tinha por ser anterior: medição de embeddings (BrandLovrs), LGPD desde a XP, Scrum e Kanban desde 2014
+- [x] Conferido: cada frase do "About me" do PDF está na página; 3 páginas
