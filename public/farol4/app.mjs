@@ -15,9 +15,9 @@ import {EventRate,screenDetail,confirmedDetail,readDetail} from './speed-meter.m
 import {overlayQuad,overlayState,drawOverlay} from './qr-overlay.mjs?v=20261113-1';
 import {speedAdvice,adviceBadge,clampFps,FPS_MIN,FPS_MAX} from './speed-advice.mjs?v=20261118-1';
 import {newControlState,decideSpeed} from './speed-controller.mjs?v=20261113-6';
-import {splitChannels,packetsFrom,isBinaryPacket} from './scan-decode.mjs?v=20261118-2';
+import {splitChannels,packetsFrom,isBinaryPacket} from './scan-decode.mjs?v=20261204-1';
 
-import {pairPacket,readPair} from './pairing.mjs?v=20261118-2';
+import {readPair,pairLink,pairFromLink} from './pairing.mjs?v=20261204-1';
 
 import {TransferRate,duration,needsRecovery} from './transfer-rate.mjs?v=20260909-8';
 import {sendProgress,fileSummary} from './send-progress.mjs?v=20261118-4';
@@ -254,9 +254,10 @@ function showPair(){calibration.cancel();
 
   stop();autoArmed=$('autoStart').checked;
 
-  render([pairPacket({url:config.url,code:$('pairCode').value.trim(),file:sender.meta.id})]);
+  // The pairing QR is a link, so a phone camera opens Farol 4 already connected to this room.
+  render([pairLink(location.origin+location.pathname,{url:config.url,code:$('pairCode').value.trim(),file:sender.meta.id})]);
 
-  notice(autoArmed?'No celular, ligue a câmera e leia este QR. A transmissão inicia após a confirmação.':'Leia este QR para conectar o receptor. Depois clique em Transmitir.');
+  notice(autoArmed?'No celular, aponte a câmera para este QR e abra o link. A transmissão inicia quando a câmera do receptor ligar.':'Aponte a câmera do celular para este QR e abra o link. Depois clique em Transmitir.');
 
 }
 
@@ -760,7 +761,7 @@ function readChannelsInWorkers(channels,width,height){
   });
 }
 function decodeWithJsQR(channels,width,height){
-  return channels.flatMap(pixels=>{const qr=window.jsQR?.(pixels,width,height,{inversionAttempts:'attemptBoth'});if(!qr)return [];const bytes=qr.binaryData?Uint8Array.from(qr.binaryData):null;if(isBinaryPacket(bytes))return [{data:bytes,location:qr.location}];return qr.data.startsWith('F4|')?[{data:qr.data,location:qr.location}]:[];});
+  return channels.flatMap(pixels=>{const qr=window.jsQR?.(pixels,width,height,{inversionAttempts:'attemptBoth'});if(!qr)return [];const bytes=qr.binaryData?Uint8Array.from(qr.binaryData):null;if(isBinaryPacket(bytes))return [{data:bytes,location:qr.location}];const text=qr.data.startsWith('F4|')?qr.data:pairFromLink(qr.data);return text?[{data:text,location:qr.location}]:[];});
 }
 // The Farol 4 packets in one frame, each with the QR outline when the reader gives one.
 async function readFrame(img,width,height){
@@ -1221,6 +1222,10 @@ async function initialize(){
 
   const fragment=new URLSearchParams(location.hash.slice(1));
 
+  // Opened from the pairing QR: take the room from the link and remove the secret from the address bar.
+  const linked=pairFromLink(location.href);
+  if(linked){setMode('receive');history.replaceState(null,'',location.pathname+location.search);}
+
   if(fragment.has('code')){
 
     config={url:fragment.get('url')||config.url,key:fragment.get('key')||config.key};$('pairCode').value=fragment.get('code');
@@ -1237,7 +1242,9 @@ async function initialize(){
 
   await restore();
 
-  if(!fragment.has('code')){
+  if(linked)setTimeout(()=>openLinkedPair(linked),0);
+
+  if(!fragment.has('code')&&!linked){
 
     try{restoredRoom=readSession(localStorage,mode);}catch{}
 
@@ -1268,6 +1275,17 @@ async function initialize(){
 }
 
 const initialization=initialize();
+// Joins the room from the pairing link, then asks for the camera so the transfer can start.
+async function openLinkedPair(packet){
+  try{
+    await receivePacket(packet);
+    if(mode!=='receive'||readPair(packet).url!==config.url||receiver&&receiver.meta.id!==readPair(packet).file)return;
+    // Wait for the room first, so the connection messages do not replace the camera notice.
+    for(let i=0;i<40&&!connection.ready;i++)await new Promise(resolve=>setTimeout(resolve,250));
+    if(!stream)await $('camera').onclick();
+    if(!stream)notice('Conexão aberta pelo QR. Toque em “Ligar câmera e escanear” para começar a receber.');
+  }catch(e){notice('Não foi possível abrir a conexão pelo link: '+e.message);}
+}
 
 
 $('switchCamera').onclick=async()=>{
