@@ -138,3 +138,4 @@ Falta o Eduardo dizer:
 - [ ] Se há anotação (intenção, erro, nível) e quantos exemplos
 - [ ] Quais modelos o "LFM3" e a "Cascata" usam
 - [ ] Se o código está no GitHub e pode ter link
+- [x] Eduardo aprovou (04/12/2026): entrou no Europass como seção "Personal projects", com o texto baseado só no que aparece na tela do app (cenários e os dois motores). Sem números, sem nome de modelo e sem link, até ele mandar esses detalhes
