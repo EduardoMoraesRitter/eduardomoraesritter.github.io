@@ -117,7 +117,7 @@ Europass:
 - [ ] Não entram ainda: métricas de fairness, OWASP, EU AI Act, BLEU, corpus
 
 LinkedIn:
-- [ ] Mostrar ao Eduardo o texto novo da XP e da BrandLovrs antes de publicar
+- [x] Texto aprovado pelo Eduardo e publicado no LinkedIn em 04/12/2026, com "Notificar a rede" desligado: BrandLovrs (Staff AI Engineer) ganhou a frase do sistema de recomendação; XP (Senior Data Scientist) ganhou as 3 frases de machine learning. Conferido no perfil depois de salvar
 
 ## Evals no Europass e ideias de teste no Obsidian (04/12/2026)
 
@@ -125,3 +125,16 @@ Pedido do Eduardo: o que ele já fez de testes de modelo e evals entra no CV; o 
 
 - [x] Europass, Digital skills: entrada "LLM evaluation and testing" com LLM-as-Judge versionado junto do código (Contabilizei, fonte: LinkedIn), Ragas, DeepEval e Promptfoo no lab pessoal (página `ragas-lab` do site) e testes de prompt injection
 - [x] Obsidian, `Ideias/Testes de IA para praticar (requisitos do CV DIGIT).md` (commit f25b72f no vault): nota com exercícios para praticar fairness, SHAP e LIME, BLEU/ROUGE/BERTScore, corpus anotado, OWASP LLM Top 10, EU AI Act e NIST AI RMF, MLOps com drift
+
+## Projeto pessoal de inglês: "Parceiro de conversa" (04/12/2026)
+
+Achado no Chrome do Eduardo (http://127.0.0.1:8770, servido por `python -m http.server 8770`; não achei a pasta do código). É um tutor de inglês por voz, local, com dois motores: "LFM3" (só inglês) e "Cascata" (5 idiomas, com correção). Cenários visíveis: café em Londres, daily stand-up com time de Londres, entrevista remota com empresa dos EUA, planos de fim de semana em Nova York, conversa sobre IA e tecnologia, conversa com vizinho em Chicago.
+
+Opinião: vale entrar no Europass como **projeto pessoal**, sem chamar de "linguística de corpus". Ajuda em parte nos requisitos #13 (dados linguísticos) e #8 (ciclo de NLP conversacional).
+
+Falta o Eduardo dizer:
+- [ ] Quantos cenários e diálogos, e de quais setores
+- [ ] Como revisou o material (nível CEFR, registro, correções)
+- [ ] Se há anotação (intenção, erro, nível) e quantos exemplos
+- [ ] Quais modelos o "LFM3" e a "Cascata" usam
+- [ ] Se o código está no GitHub e pode ter link
