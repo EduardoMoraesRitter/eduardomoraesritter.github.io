@@ -71,3 +71,18 @@ Hipóteses montadas a partir do que já está no CV e do que o Eduardo disse ("a
 - [ ] EU AI Act ou avaliação formal de risco de IA (por exemplo, treinamento interno na Deloitte)?
 - [ ] Fairness, SHAP, LIME: usou em projeto?
 - [ ] OWASP LLM Top 10 e gestão de segredos (Secret Manager, Key Vault)?
+
+## Referências externas e tecnologias fora do Europass (conferido em 04/12/2026)
+
+Já está: LGPD (2 vezes), LangChain e LlamaIndex (curso de Stanford), Azure Data Factory.
+
+Não está. Só entra com confirmação do Eduardo:
+- [ ] GDPR / RGPD: a lei que vale para os clientes em Portugal (EDP, Nós, Sonai)
+- [ ] EU AI Act (#17)
+- [ ] OWASP Top 10 for LLM Applications e gestão de segredos (#16)
+- [ ] NIST AI RMF ou ISO/IEC 42001 (gestão de risco de IA, #17)
+- [ ] ISO/IEC 27001 (segurança da informação)
+- [ ] MITRE ATLAS (ameaças a sistemas de IA)
+- [ ] "Guardrails" e "AI Safety": estão nos CVs em inglês e português, mas não no Europass
+- [ ] MLflow (#18), Hugging Face (#1), Amazon Bedrock ou Azure AI Studio (#6), Kubernetes
+- [x] SageMaker fica de fora: o Eduardo disse que só fez cursos
