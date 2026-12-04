@@ -31,3 +31,13 @@ desfeita e o commit dela (`2c23815`) saiu da branch sem ir para o `main`.
 - [x] Níveis CEFR do inglês (respostas do Eduardo, 27/11/2026): compreensão (Listening, Reading) B2; fala (Spoken production, Spoken interaction) e escrita B1
 - [x] Segunda comparação, página por página ([`todas as páginas`](europass-efsa-comparacao-todas-2026-11-27.png)). Corrigido: páginas 2 e 3 começavam em 40 pt e o modelo começa perto de 12 pt (margem de cima 14 mm → 7 mm); faltava a linha azul abaixo de "Listening / Reading" na tabela de idiomas
 - [x] Logo "europass" removido do topo (27/11/2026). O Eduardo achou amador e pediu pesquisa: o logo não é obrigatório, o editor oficial deixa tirar. Pesquisa em [`pesquisa-logo-europass-2026-11-27.md`](pesquisa-logo-europass-2026-11-27.md); antes e depois em [`europass-sem-logo-2026-11-27.png`](europass-sem-logo-2026-11-27.png)
+
+## Ajustes de habilidades confirmados pelo Eduardo (04/12/2026)
+
+Fonte: respostas do Eduardo no chat e o LinkedIn dele (lido em 04/12/2026). O LinkedIn fica como está, com a Contabilizei; o Europass mantém a Deloitte como emprego atual.
+
+- [x] Vertex AI na linha de ferramentas do Google Cloud (o LinkedIn liga o Vertex AI à Contabilizei)
+- [x] Medição de embeddings para o casamento entre criadores e marcas (BrandLovrs)
+- [x] LGPD desde a XP Inc. e testes de prompt injection em agentes desde a Contabilizei
+- [x] Ágil: Scrum e Kanban desde 2014 (o LinkedIn cita Scrum e Kanban na Grupo Abril, em 2014)
+- [ ] Fica de fora até confirmação: Vertex AI na BrandLovrs, EU AI Act, fairness, SHAP, LIME, MLOps (drift, registry, retreino), tradução automática e BLEU
