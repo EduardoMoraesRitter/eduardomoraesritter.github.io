@@ -266,6 +266,12 @@ import '../styles/global.css';
             <p id="language-hint" data-i18n="gecx.demo.langHintAuto">Fale no idioma desejado.</p>
           </div>
 
+          <form id="gate" class="gcx-gate" autocomplete="off">
+            <label id="gate-label" for="gate-input">Senha da demonstração</label>
+            <div class="gcx-gate-row"><input id="gate-input" type="password" autocomplete="off" required /><button id="gate-send" type="submit">Entrar</button></div>
+            <p id="gate-status" role="status"></p>
+          </form>
+
           <div class="gcx-workspace">
             <div id="voice-view" class="gcx-voice-view" role="tabpanel" aria-labelledby="voice-tab">
               <div class="gcx-orb-wrap">
@@ -546,6 +552,14 @@ import '../styles/global.css';
     .gcx-chat-message[data-role="user"] { align-self: flex-end; border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
     .gcx-chat-message strong { display: block; font-size: 0.72rem; margin-bottom: 3px; color: var(--d-muted); }
     .gcx-chat-empty { margin: auto; color: var(--d-muted); text-align: center; line-height: 1.7; }
+    .gcx-gate { display: grid; gap: 8px; margin: 0 0 16px; padding: 14px; border: 1px solid var(--d-line); border-radius: 10px; }
+    .gcx-gate[hidden] { display: none; }
+    .gcx-gate label { font-weight: 600; }
+    .gcx-gate-row { display: flex; gap: 8px; }
+    .gcx-gate-row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); color: inherit; font: inherit; }
+    .gcx-gate-row button { padding: 10px 16px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); color: inherit; font: inherit; cursor: pointer; }
+    .gcx-gate-row button:disabled { opacity: .6; cursor: default; }
+    .gcx-gate p { margin: 0; min-height: 1.2em; }
     .gcx-chat-form { display: flex; gap: 8px; align-items: flex-end; }
     .gcx-chat-form textarea { flex: 1; min-width: 0; min-height: 54px; max-height: 120px; resize: vertical; padding: 12px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); }
     #chat-status { min-height: 22px; color: var(--d-muted); font-size: 0.84rem; }
@@ -619,6 +633,11 @@ import '../styles/global.css';
         booting: 'A preparar o assistente…',
         transcriptIdle: 'Autorize o microfone e fale naturalmente.',
         ready: 'Iniciar uma conversa',
+        gateLabel: 'Senha da demonstração',
+        gateSend: 'Entrar',
+        gateLocked: 'Digite a senha para liberar o assistente.',
+        gateChecking: 'Conferindo…',
+        gateWrong: 'Senha incorreta.',
         sdkFailed: 'O assistente não carregou',
         sdkFailedHint: 'Atualize a página para tentar de novo.',
         preparingCall: 'A preparar uma nova conversa…',
@@ -663,6 +682,11 @@ import '../styles/global.css';
         booting: 'Getting the assistant ready…',
         transcriptIdle: 'Allow the microphone and speak naturally.',
         ready: 'Start a conversation',
+        gateLabel: 'Demo password',
+        gateSend: 'Enter',
+        gateLocked: 'Enter the password to unlock the assistant.',
+        gateChecking: 'Checking…',
+        gateWrong: 'Wrong password.',
         sdkFailed: 'The assistant did not load',
         sdkFailedHint: 'Reload the page to try again.',
         preparingCall: 'Preparing a new conversation…',
@@ -726,7 +750,35 @@ import '../styles/global.css';
       'en-US':'Please conduct this conversation in English (United States).',
       'es-ES':'Please conduct this conversation in Spanish (Spain).',
     };
-    status.textContent=t('booting');
+    // Senha da demonstração: o nome do deployment fica cifrado (AES-GCM, chave
+    // PBKDF2 da senha). Sem a senha a página não tem para onde ligar.
+    // Gerado por scripts/gecx-senha.mjs; não editar à mão.
+    const GATE={iter:210000,salt:'b1y0/UbeOtujSN9KTUXJqw==',iv:'i1xgi8LjuJJxLCIl',data:'V2nQPSNFn+oxNr+gi07+WQf0n5VWH06op+/O8dEkmqFTVPI8pct33OA8Y+kK+Okk6Djwt4QqPuCty060s7oEQ98hQ5uY1WYkwjSiW1zSFVsKpdCbNRsZx5xsUQJWoKjv6DXFXlz4IW2MTB679IK92vvDPl9mMEk2/lvVCCcO1oMf9/8xgrr2BPIIrcgB'};
+    const gate=document.getElementById('gate'), gateInput=document.getElementById('gate-input'), gateSend=document.getElementById('gate-send'), gateStatus=document.getElementById('gate-status');
+    let deploymentName=null, sdkLoaded=false;
+    const fromB64=text=>Uint8Array.from(atob(text),char=>char.charCodeAt(0));
+    async function unlock(password){
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fromB64(GATE.salt),iterations:GATE.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      const plain=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(GATE.iv)},key,fromB64(GATE.data)));
+      if(!plain.startsWith('projects/'))throw new Error('gate');
+      return plain;
+    }
+    function openGate(name){deploymentName=name;gate.hidden=true;if(sdkLoaded)initialize();else status.textContent=t('booting');}
+    document.getElementById('gate-label').textContent=t('gateLabel');gateSend.textContent=t('gateSend');
+    gate.addEventListener('submit',async event=>{
+      event.preventDefault();if(deploymentName||gateSend.disabled)return;
+      gateSend.disabled=true;gateStatus.textContent=t('gateChecking');
+      try{
+        const name=await unlock(gateInput.value);
+        try{sessionStorage.setItem('gecx-gate',name);}catch{}
+        gateStatus.textContent='';record('gate-open');openGate(name);
+      }catch{
+        gateStatus.textContent=t('gateWrong');record('gate-wrong');
+        await new Promise(resolve=>setTimeout(resolve,1500));gateInput.select();
+      }finally{gateInput.value=deploymentName?'':gateInput.value;gateSend.disabled=false;}
+    });
+    status.textContent=t('gateLocked');
     transcript.textContent=t('transcriptIdle');
     document.getElementById('diagnostic-output').textContent=t('noEvents');
     retry.textContent=t('retryVoice');
@@ -861,15 +913,17 @@ import '../styles/global.css';
     function initialize(){
       if(ready)return;
       if(!window.GecxDiagnostics||!window.GecxSessionAuth)return;
+      if(!deploymentName){status.textContent=t('gateLocked');return;}
       chatSdk.registerContext(chatSdk.prebuilts.ces.createContext({
-        deploymentName:'projects/501912525936/locations/us/apps/ed178bc4-49d8-4b9c-8422-dd76d3e1a445/deployments/36b553cc-337a-41ff-b788-f22789f63d08',
+        deploymentName,
         tokenBroker:{enableTokenBroker:true,enableRecaptcha:true},enableWelcomeEvent:false,
       }));
       ready=true;controls();status.textContent=t('ready');record('sdk-ready');
     }
     window.addEventListener('chat-messenger-access-token-resolved',()=>record('authorization-ready'));
-    window.addEventListener('chat-messenger-loaded',initialize,{once:true});
-    setTimeout(()=>{if(!ready){status.textContent=t('sdkFailed');transcript.textContent=t('sdkFailedHint');if(window.GecxDiagnostics)presentError({kind:'sdk-load'});}},20000);
+    window.addEventListener('chat-messenger-loaded',()=>{sdkLoaded=true;initialize();},{once:true});
+    try{const saved=sessionStorage.getItem('gecx-gate');if(saved?.startsWith('projects/'))openGate(saved);}catch{}
+    setTimeout(()=>{if(!sdkLoaded){status.textContent=t('sdkFailed');transcript.textContent=t('sdkFailedHint');if(window.GecxDiagnostics)presentError({kind:'sdk-load'});}},20000);
     async function startCall(){
       if(active||!ready||pendingStart||chatBusy)return;
       clearError();
