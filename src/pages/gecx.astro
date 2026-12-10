@@ -753,7 +753,7 @@ import '../styles/global.css';
     // Senha da demonstração: o nome do deployment fica cifrado (AES-GCM, chave
     // PBKDF2 da senha). Sem a senha a página não tem para onde ligar.
     // Gerado por scripts/gecx-senha.mjs; não editar à mão.
-    const GATE={iter:210000,salt:'b1y0/UbeOtujSN9KTUXJqw==',iv:'i1xgi8LjuJJxLCIl',data:'V2nQPSNFn+oxNr+gi07+WQf0n5VWH06op+/O8dEkmqFTVPI8pct33OA8Y+kK+Okk6Djwt4QqPuCty060s7oEQ98hQ5uY1WYkwjSiW1zSFVsKpdCbNRsZx5xsUQJWoKjv6DXFXlz4IW2MTB679IK92vvDPl9mMEk2/lvVCCcO1oMf9/8xgrr2BPIIrcgB'};
+    const GATE={iter:210000,salt:'gQoG63bD3mA10j6bMyCxtg==',iv:'BW3DDxOc2rrWFa1I',data:'RehRBLP0ohhxeXxEq1pFswlOgidFn5TP9ZiarWl3wbpZofEQZwl2qLcRD51c/lissl1Q6tGmNXpv6m+ISE2Uk4YwZdyPKa0wFHGYD0uAl1D4MLMXj3ynjjTNHvUW/dHzF4sztbvoKl9NhA3cdq+HcLRj5B2dvZiM09P+V41Rgu0mEGLJpV6PhyPQL2bL'};
     const gate=document.getElementById('gate'), gateInput=document.getElementById('gate-input'), gateSend=document.getElementById('gate-send'), gateStatus=document.getElementById('gate-status');
     let deploymentName=null, sdkLoaded=false;
     const fromB64=text=>Uint8Array.from(atob(text),char=>char.charCodeAt(0));
@@ -771,10 +771,9 @@ import '../styles/global.css';
       gateSend.disabled=true;gateStatus.textContent=t('gateChecking');
       try{
         const name=await unlock(gateInput.value);
-        try{sessionStorage.setItem('gecx-gate',name);}catch{}
-        gateStatus.textContent='';record('gate-open');openGate(name);
+        gateStatus.textContent='';gateInput.removeAttribute('aria-invalid');record('gate-open');openGate(name);start.focus({preventScroll:true});
       }catch{
-        gateStatus.textContent=t('gateWrong');record('gate-wrong');
+        gateStatus.textContent=t('gateWrong');gateInput.setAttribute('aria-invalid','true');record('gate-wrong');
         await new Promise(resolve=>setTimeout(resolve,1500));gateInput.select();
       }finally{gateInput.value=deploymentName?'':gateInput.value;gateSend.disabled=false;}
     });
@@ -922,7 +921,6 @@ import '../styles/global.css';
     }
     window.addEventListener('chat-messenger-access-token-resolved',()=>record('authorization-ready'));
     window.addEventListener('chat-messenger-loaded',()=>{sdkLoaded=true;initialize();},{once:true});
-    try{const saved=sessionStorage.getItem('gecx-gate');if(saved?.startsWith('projects/'))openGate(saved);}catch{}
     setTimeout(()=>{if(!sdkLoaded){status.textContent=t('sdkFailed');transcript.textContent=t('sdkFailedHint');if(window.GecxDiagnostics)presentError({kind:'sdk-load'});}},20000);
     async function startCall(){
       if(active||!ready||pendingStart||chatBusy)return;
@@ -1049,7 +1047,7 @@ import '../styles/global.css';
     /* Troca de idioma do portfólio: reescreve o que é gerado em tempo de execução. */
     new MutationObserver(() => {
       if(!active&&!chatBusy&&!pendingStart){
-        status.textContent=ready?t('ready'):t('booting');
+        status.textContent=ready?t('ready'):t(deploymentName?'booting':'gateLocked');document.getElementById('gate-label').textContent=t('gateLabel');gateSend.textContent=t('gateSend');gateStatus.textContent='';
         transcript.textContent=t('transcriptIdle');
       }
       retry.textContent=demo.dataset.mode==='chat'?t('retryChat'):t('retryVoice');

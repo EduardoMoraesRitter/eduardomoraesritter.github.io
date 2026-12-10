@@ -22,7 +22,7 @@ if (!senha) {
   const pick = crypto.getRandomValues(new Uint8Array(12));
   senha = [...pick].map((n, i) => (i && i % 4 === 0 ? '-' : '') + abc[n % abc.length]).join('');
 }
-if (senha.length < 8) { console.error('Senha curta: use 8 caracteres ou mais.'); process.exit(1); }
+if (senha.length < 12) { console.error('Senha curta: use 12 caracteres ou mais.'); process.exit(1); }
 
 const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
 const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
