@@ -150,4 +150,13 @@ Os 23 itens concluídos no Google Skills pessoal (Credentials > Completions):
 
 Em andamento: Google Cloud Fundamentals: Core Infrastructure 97%, Vector Search and Embeddings 37%, Prompt Design in Agent Platform 25%, Architecting and Installing the Apigee Hybrid API Platform 17%, Develop and Secure APIs with Apigee X 16%.
 
+### 9.2 Nota no portal depois do Sync (11/12/2026, Delivery Readiness Score)
+
+- Os 27 produtos continuam com "Get started". Conferidos um a um: Workspace 0/100, Cloud Run 0/100, Gemini Enterprise Agent Platform 0/100.
+- Os 2 itens que deveriam contar (Add Agent Capabilities With Tools e Develop Serverless Applications on Cloud Run) ainda não entraram.
+- Sugestões do próprio portal ("Raise your score"):
+  - Workspace: Develop Google Workspace Productivity Tools +5; Professional Google Workspace Administrator +10; AppSheet Team Hierarchy +5. O portal ainda usa o nome "Professional"; a prova atual se chama "Associate". Não conferi se a Associate conta.
+  - Cloud Run: Migrate and Modernize Applications with Google Cloud +5; Professional Cloud Developer +10; Developing Applications With Cloud Run Functions on Google Cloud +5.
+  - Agent Platform: Analyze and Reason on Multimodal Data with Gemini +5; Professional Machine Learning Engineer +10; Implement RAG with Agent Platform +5.
+
 Conclusão: nenhum desses itens é a certificação. Para ela contar, é preciso fazer a prova paga. Perguntar à Deloitte se há voucher de parceiro antes de pagar (não conferi se existe).
