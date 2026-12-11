@@ -175,3 +175,12 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - [ ] Escolher a certificação no DRP: link "Click to see which items count towards each product score", com o produto certo selecionado (hoje está em Workspace)
 - [ ] Gemini Enterprise Certified Partner Specialist: validar no Credly, como diz o aviso do DRP
 - [ ] Depois de cada curso ou certificação: botão "Sync" no DRP e conferir a pontuação
+
+### O que achei nas contas do Eduardo (11/12/2026, pelo Chrome dele)
+
+- Google Skills (www.skills.google) e Google Skills for Partners (partner.skills.google) são **a mesma conta**: o perfil público tem o mesmo id nos dois (`f5678804-3ee9-444d-8fab-4af0ef3b55e0`). Membro desde 2023, Silver League, 5.807 pontos.
+- Contagem: 0 certificações, 23 badges, 23 credenciais. Consentimento ligado para Credly e para CM Connect (CertMetrics).
+- Os 23 badges: Create Your First Gemini Application; Enterprise Agents and Use Cases; Agent Fundamentals; Add Agent Capabilities With Tools; Manage Agent Memory and State; Optimize Agent Behavior; Engineer AI Agents with Agent Development Kit (ADK); Build Your First Agent with ADK; Gemini em Vids, Drive, Chat, Meet, Sheets, Slides, Docs e Gmail; Gemini in Google Workspace: Foundations of Your AI Workflow; Liftoff with Google Antigravity; Develop Serverless Applications on Cloud Run (todos de 17 a 21/07/2026); Responsible AI: Applying AI Principles with Google Cloud e Introduction to Responsible AI (11/10/2024); Introduction to Generative AI e Introduction to Large Language Models (27/09/2024).
+- O DRP da Deloitte mostra Workspace 0/100, embora haja 9 badges de Gemini no Workspace. Sinal de que o DRP ainda não liga o perfil dele a esta conta. Não conferido.
+- O DRP pede login próprio (partnerdri.com/app/login). Parei ali: o login é do Eduardo.
+- [ ] Eduardo entra no DRP; depois eu abro o "Edit" do perfil e vejo o campo do e-mail pessoal ou da conta do Google Skills
