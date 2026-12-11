@@ -63,3 +63,32 @@ a tabela às vezes fica com o resultado antigo.
 
 Busca feita pelo Eduardo: um projeto da Apple Inc. (ID a6y4M0000004QtPQAU_0034M00001p7VIeQAM,
 Manufacturing, 29/08/2021 a 01/10/2025, sem produto). Não é dele.
+
+## 7. Seção "Skills" e o que conta ponto (Attribute Mapping, consulta de 11/12/2026)
+
+Fonte: menu lateral "Attribute Mapping" do portal (https://partnerdri.com/app/profiles/gcp-projects/manage-dri-attribute).
+
+- "Skills" não tem campo para digitar. Cada skill badge do Google Skills traz uma lista de "delivery skills" (aba "Delivery Skills", 2.120 linhas). Quando o badge sincroniza, as skills entram sozinhas.
+- Valores: certificado principal 10 pontos (teto 15); cada curso técnico 5 (teto 15); cada skill badge ou lab 5 (teto 15); projetos até 55.
+
+### Certificados que contam (aba "Primary Certificates")
+
+| Produto | Certificados |
+|---|---|
+| Gemini Enterprise Agent Platform | Professional Machine Learning Engineer; Associate Data Practitioner; Gemini Enterprise Deployment; Gemini Enterprise Agent Development |
+| Gemini Enterprise | Professional Machine Learning Engineer; Gemini Enterprise Agent Development; Gemini Enterprise Deployment |
+| GECX - CX Agent Studio | Professional Machine Learning Engineer |
+| Cloud Run | Professional Cloud Developer; Associate Cloud Engineer |
+
+### Skill badges (aba "Skill Badges")
+
+- Gemini Enterprise: Build a Multi-Agent Campaign System with ADK and Agent Engine
+- GECX - CX Agent Studio: Deploy, monitor and evaluate production-ready CX Agents; Build agents with CX Agent Studio; Configure AI Applications to optimize search results
+
+### Cursos técnicos (aba "Technical Training"), seleção ligada ao trabalho dele
+
+- GECX - CX Agent Studio: Customer Experience Agent Studio: Fundamentals; Build and Deploy Customer Experience Agents; Introduction to Gemini Enterprise for Customer Experience and Conversational Agents; Architecting Solutions with Gemini Enterprise for CX; Build Code-First Enterprise Agents with CX Agent Studio
+- Gemini Enterprise Agent Platform: Build Agents with the Agent Development Kit; Deploy Multi-Agent Systems with ADK and Agent Engine; Coordinate Multiple Agents; Evaluate Agents on Gemini Enterprise Agent Platform; Implement RAG with Agent Platform; Secure Enterprise AI Agents; Agentic Engineering: Build and Ship (e mais ~50 itens na mesma aba)
+- Gemini Enterprise: Add an ADK Agent to Gemini Enterprise; Add Agent Guardrails with Callbacks; Model Armor: Securing AI Deployments; Deploy the Gemini Enterprise app to Transform Enterprises
+
+Ressalva: nada disso aparece no portal enquanto o Sync não ler a conta do Google Skills.
