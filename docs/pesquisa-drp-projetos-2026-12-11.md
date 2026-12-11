@@ -127,3 +127,27 @@ Conclusão:
 - Certificação ("Professional/Associate Certification") é prova paga, feita pela CM Connect / Webassessor. Ela gera um badge no Credly. Os badges "Gemini in …" não são essa certificação.
 - Se o Eduardo passou na prova com o e-mail pessoal, o caminho é: adicionar o e-mail da Deloitte à conta do Credly (o Credly aceita mais de um e-mail) ou abrir chamado em "Support Tickets" com o link do badge.
 - Não conferi se "Associate Google Workspace Administrator" vale ponto em algum produto do Attribute Mapping.
+
+### 9.1 Confirmação no CertMetrics e preço da prova (11/12/2026)
+
+O Eduardo confirmou: "acho que eu fiz só os cursos".
+
+| Onde | Resultado |
+|---|---|
+| CertMetrics, Exam History (https://cp.certmetrics.com/google/en/history/exams) | 0 provas feitas. Conta GGLE01699879. |
+| CertMetrics, Benefits (https://cp.certmetrics.com/google/en/benefits/program) | Nenhum voucher. |
+| Página oficial (https://cloud.google.com/learn/certification/associate-google-workspace-administrator?hl=pt-br) | Prova de 2 h, US$ 125 mais impostos, 50 a 60 perguntas de múltipla escolha, inglês ou japonês, on-line supervisionada ou em centro de testes, sem pré-requisito, validade de 3 anos. Recomenda 6 meses como superadministrador do Workspace. Renovação pode ser feita com cursos do Google Skills. |
+
+Os 23 itens concluídos no Google Skills pessoal (Credentials > Completions):
+
+| Data | Itens |
+|---|---|
+| 27/09/2024 | Introduction to Generative AI; Introduction to Large Language Models |
+| 11/10/2024 | Responsible AI: Applying AI Principles with Google Cloud; [DEPRECATED] Introduction to Responsible AI |
+| 17/07/2026 | Develop Serverless Applications on Cloud Run; Gemini in Google Workspace: Foundations of Your AI Workflow; Gemini in Gmail; Gemini in Google Docs; Liftoff with Google Antigravity: Build a Video Game with AI |
+| 20/07/2026 | Gemini in Google Slides; Gemini in Google Sheets; Gemini in Google Meet; Gemini in Google Chat; Gemini in Google Drive; Gemini in Google Vids; Build Your First Agent with ADK; Engineer AI Agents with ADK; Optimize Agent Behavior |
+| 21/07/2026 | Manage Agent Memory and State; Add Agent Capabilities With Tools; Agent Fundamentals; Enterprise Agents and Use Cases; Create Your First Gemini Application |
+
+Em andamento: Google Cloud Fundamentals: Core Infrastructure 97%, Vector Search and Embeddings 37%, Prompt Design in Agent Platform 25%, Architecting and Installing the Apigee Hybrid API Platform 17%, Develop and Secure APIs with Apigee X 16%.
+
+Conclusão: nenhum desses itens é a certificação. Para ela contar, é preciso fazer a prova paga. Perguntar à Deloitte se há voucher de parceiro antes de pagar (não conferi se existe).
