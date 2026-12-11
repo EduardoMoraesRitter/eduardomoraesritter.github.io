@@ -148,3 +148,14 @@ Pedido do Eduardo: "não achei muito bem essa parte do Digital skills" e incluir
 - [x] Personal projects: fine-tuning do Kronos (modelo aberto para dados de mercado) com preços de 1 minuto da AAPL, nov/2024 a out/2026, no Kaggle. Fonte: saída do notebook `kronos-treino-niveis` (30/11/2026): 45.140 janelas de treino e 8.580 de validação, separação por data, melhor checkpoint pela perda de validação. Variantes do zero: notebooks `kronos-mini-zerado-*`
 - [x] Confirmado pelo Eduardo (04/12/2026): o projeto de fine-tuning para finanças é o Kronos no Kaggle
 - [x] Abertura do Digital skills reescrita (04/12/2026): o Eduardo achou fraco começar por "RAG". Agora começa pelos agentes em produção e sistemas multiagente para clientes, depois recomendação com LLM, GraphRAG com ontologia feita à mão (fonte: LinkedIn), RAG, IA conversacional desde 2017 e LoRA. Só fatos que já estavam no Europass ou no LinkedIn
+
+## Google Skills pessoal × Delivery Readiness Portal da Deloitte (consulta em 11/12/2026)
+
+Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSPL0, eritter@deloitte.pt, Deloitte Technology S.A., EMEA) puxa os cursos da conta do Google Skills que eu abri?
+
+- São contas diferentes. A que abri é a pessoal: www.skills.google com eduardo.moraes.ritter@gmail.com (login parado na chave de acesso).
+- O treino de parceiro roda no Google Cloud Skills Boost for Partners (partner.skills.google), e o acesso é ligado ao e-mail de parceiro. Fonte: https://cloud.google.com/resources/pck-page e https://services.google.com/fh/files/misc/pck_genai_one_pager.pdf
+- O DRP mede treinos, certificações e skill badges do parceiro: https://cloud.google.com/blog/topics/partners/new-partner-delivery-excellence-portfolio e https://partner.skills.google/paths/4119
+- Não achei documentação sobre como o DRP sincroniza (botão "Sync") nem se aceita cursos de conta pessoal. Não conferido.
+- No print, o DRP mostra Workspace 0/100 e Certificates 0/15: nada contado até agora.
+- O banner do DRP diz que a certificação Gemini Enterprise Partner Specialist é validada no Credly, não no DRP.
