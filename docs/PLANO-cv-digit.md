@@ -210,10 +210,14 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 
 - [x] Campos do formulário: "Cloud Experience" (plataforma: AWS, Azure, Google Cloud ou IBM; anos de 0 a 40; "+ Add more") e "Google Cloud Certification" (só certificação oficial do Google Cloud)
 - [x] Fechei sem salvar ("Discard")
-- [ ] Eduardo confirma os anos. Proposta tirada do Europass:
-  - Google Cloud: 1 (Deloitte, 2026–hoje). Mais, se a Contabilizei rodava em Google Cloud
+- [x] Eduardo confirmou os anos (Google Cloud corrigido por ele: usa GCP desde o fim da XP, 12/2022). Salvo em 11/12/2026, "Profile is saved successfully":
+  - Google Cloud: 4 (BrandLovrs, Contabilizei, Deloitte)
   - AWS: 4 (XP 09/2019–12/2021 com Lambda; BrandLovrs 01/2023–07/2025 com Lambda, Glue, Redshift)
   - Azure: 1 (XP 2022, Azure Data Factory)
   - IBM: 4 (IBM Watson na Hooman 2017–2019 e na XP 2019–2021)
 - [ ] Certificação Google Cloud: nenhuma para pôr (NVIDIA e Claude 101 não entram)
-- [ ] Depois do OK: preencher, clicar em "Save", conferir a página
+- [x] Salvo e conferido na página: "IBM | 4 Years, Azure | 1 Year, AWS | 4 Years, Google Cloud | 4 Years"
+- Truque do portal: o "Save" só libera quando um campo do cabeçalho muda. Digitei e apaguei uma letra no "Last Name" (ficou "ritter")
+- [ ] Depois de salvar apareceu a seção "Skills" ("No skills found"). Ver se dá para preencher; a nota conta "delivery skills"
+- [ ] "Certifications and Trainings" segue vazia: o Sync ainda não puxou os badges. Se continuar, trocar o e-mail da conta Google Skills para eritter@deloitte.pt (o FAQ pede o mesmo e-mail corporativo)
+- [ ] Europass e LinkedIn: hackathon do Google for Startups em São Paulo, vencido pela BrandLovrs. Falta o nome do evento e o ano
