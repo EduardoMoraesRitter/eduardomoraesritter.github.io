@@ -92,3 +92,18 @@ Fonte: menu lateral "Attribute Mapping" do portal (https://partnerdri.com/app/pr
 - Gemini Enterprise: Add an ADK Agent to Gemini Enterprise; Add Agent Guardrails with Callbacks; Model Armor: Securing AI Deployments; Deploy the Gemini Enterprise app to Transform Enterprises
 
 Ressalva: nada disso aparece no portal enquanto o Sync não ler a conta do Google Skills.
+
+## 8. Quais dos 23 badges do Eduardo contam no portal (11/12/2026)
+
+Comparei os 23 nomes do perfil público do Google Skills com as abas "Technical Training", "Skill Badges" e "Labs" do Attribute Mapping (nome igual, sem pontuação).
+
+| Badge dele | Conta? | Onde | Pontos |
+|---|---|---|---|
+| Add Agent Capabilities With Tools | Sim | Technical Training, Gemini Enterprise Agent Platform | 5 |
+| Develop Serverless Applications on Cloud Run | Sim | Skill Badge, Cloud Run | 5 |
+| Os outros 21 (9 "Gemini in …" do Workspace, Agent Fundamentals, Enterprise Agents and Use Cases, ADK introdutórios, Responsible AI, Intro to GenAI/LLMs, Antigravity e outros) | Não | Não estão na lista | 0 |
+
+- Nota hoje no portal: 0 em todos os produtos (Skills e Certifications ainda vazios depois do Sync).
+- Nota esperada se o Sync ler a conta: Gemini Enterprise Agent Platform 5, Cloud Run 5.
+- Os 5.807 pontos e a Silver League são do Google Skills. Não são a nota do portal.
+- Decisão: não trocar o e-mail agora. Ganho máximo da troca: 10 pontos. Se o Sync não trouxer esses 2 itens em alguns dias, abrir chamado em "Support Tickets".
