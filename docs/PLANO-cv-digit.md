@@ -167,3 +167,11 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - **Skill badges e cursos:** ficam em plataformas separadas: Google Skills (pessoal) e Google Skills for Partners (empresa). Não achei forma documentada de juntar as duas contas. Não conferido.
 - **Credly:** mostra os badges e certificações para LinkedIn e CV, com qualquer uma das contas.
 - Não conferido: se o DRP lê o e-mail pessoal cadastrado no CM Connect e conta a certificação feita com ele. Dúvidas: cloud-partner-training@google.com
+
+### Passos para pontuar na Deloitte (11/12/2026, a partir das fontes acima)
+
+- [ ] E-mail pessoal: entrar no CM Connect (hub de certificações) com o Gmail como principal e adicionar eritter@deloitte.pt
+- [ ] E-mail da Deloitte: entrar em partner.skills.google e se inscrever no Partner Certification Kickstart da certificação escolhida (treino gratuito e desconto total no exame)
+- [ ] Escolher a certificação no DRP: link "Click to see which items count towards each product score", com o produto certo selecionado (hoje está em Workspace)
+- [ ] Gemini Enterprise Certified Partner Specialist: validar no Credly, como diz o aviso do DRP
+- [ ] Depois de cada curso ou certificação: botão "Sync" no DRP e conferir a pontuação
