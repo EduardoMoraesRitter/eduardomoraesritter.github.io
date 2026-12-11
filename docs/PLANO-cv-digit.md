@@ -205,3 +205,15 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - [ ] Eduardo pede ao gerente do projeto (ou ao time da aliança Deloitte–Google) o código JO-… ou o ID do projeto Google Cloud de EDP, Nós e Sonai
 - [ ] Com o código, eu busco no "Add Project", mostro a linha e só envio depois do OK dele
 - Lição: no portal, achar campo sempre pelo rótulo exato, nunca por `document.querySelector('input')`
+
+### DRP: "Professional Summary" (11/12/2026)
+
+- [x] Campos do formulário: "Cloud Experience" (plataforma: AWS, Azure, Google Cloud ou IBM; anos de 0 a 40; "+ Add more") e "Google Cloud Certification" (só certificação oficial do Google Cloud)
+- [x] Fechei sem salvar ("Discard")
+- [ ] Eduardo confirma os anos. Proposta tirada do Europass:
+  - Google Cloud: 1 (Deloitte, 2026–hoje). Mais, se a Contabilizei rodava em Google Cloud
+  - AWS: 4 (XP 09/2019–12/2021 com Lambda; BrandLovrs 01/2023–07/2025 com Lambda, Glue, Redshift)
+  - Azure: 1 (XP 2022, Azure Data Factory)
+  - IBM: 4 (IBM Watson na Hooman 2017–2019 e na XP 2019–2021)
+- [ ] Certificação Google Cloud: nenhuma para pôr (NVIDIA e Claude 101 não entram)
+- [ ] Depois do OK: preencher, clicar em "Save", conferir a página
