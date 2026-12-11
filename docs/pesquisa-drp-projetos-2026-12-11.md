@@ -107,3 +107,23 @@ Comparei os 23 nomes do perfil público do Google Skills com as abas "Technical 
 - Nota esperada se o Sync ler a conta: Gemini Enterprise Agent Platform 5, Cloud Run 5.
 - Os 5.807 pontos e a Silver League são do Google Skills. Não são a nota do portal.
 - Decisão: não trocar o e-mail agora. Ganho máximo da troca: 10 pontos. Se o Sync não trouxer esses 2 itens em alguns dias, abrir chamado em "Support Tickets".
+
+## 9. Certificação "Associate Google Workspace Administrator" (11/12/2026)
+
+O Eduardo viu o cartão em Enablement Center > Learning > Certifications (https://partnerdri.com/app/profiles/learninganddevelopment/certification) e disse que já fez no perfil pessoal.
+
+O que conferi no Chrome logado:
+
+| Onde | Resultado |
+|---|---|
+| Google Skills pessoal, Credentials > Certifications (https://www.skills.google/profile/badges) | "Certifications (0)". Nenhuma certificação. |
+| Google Skills pessoal, Completions | 23 itens. Nenhum é "Workspace Administrator". Os de Workspace são os 9 "Gemini in …" e o "Gemini in Google Workspace: Foundations". |
+| Google Skills pessoal, Activities (em andamento) | Nada de Workspace Administrator. Em andamento: Google Cloud Fundamentals: Core Infrastructure 97%, Vector Search and Embeddings 37%, Prompt Design in Agent Platform 25%, Apigee 17% e 16%. |
+| Google Skills for Partners (perfil público) | Nada de Workspace Administrator. |
+| Credly (https://www.credly.com/earner/earned) | Não está logado no Chrome. Não conferi. |
+
+Conclusão:
+- O cartão do portal é uma sugestão de estudo ("Start Learning"). Ele não mostra o que o Eduardo já fez.
+- Certificação ("Professional/Associate Certification") é prova paga, feita pela CM Connect / Webassessor. Ela gera um badge no Credly. Os badges "Gemini in …" não são essa certificação.
+- Se o Eduardo passou na prova com o e-mail pessoal, o caminho é: adicionar o e-mail da Deloitte à conta do Credly (o Credly aceita mais de um e-mail) ou abrir chamado em "Support Tickets" com o link do badge.
+- Não conferi se "Associate Google Workspace Administrator" vale ponto em algum produto do Attribute Mapping.
