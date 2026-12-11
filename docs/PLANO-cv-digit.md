@@ -159,3 +159,11 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - Não achei documentação sobre como o DRP sincroniza (botão "Sync") nem se aceita cursos de conta pessoal. Não conferido.
 - No print, o DRP mostra Workspace 0/100 e Certificates 0/15: nada contado até agora.
 - O banner do DRP diz que a certificação Gemini Enterprise Partner Specialist é validada no Credly, não no DRP.
+
+### Como levar créditos da conta pessoal para a da Deloitte e vice-versa (consulta em 11/12/2026)
+
+- **Certificações (exames):** ficam no CM Connect, o hub de certificações do Google Cloud. O próprio Google recomenda usar o e-mail **pessoal como principal** e **adicionar o e-mail da empresa** ao perfil. Assim a certificação é sua e continua com você, e o e-mail de parceiro libera os benefícios de parceiro. Fonte: https://services.google.com/fh/files/misc/cloud_partner_enablement.pdf (seções "Keep your professional email address up-to-date" e "Full exam discounts")
+- **Desconto de exame de parceiro:** exige perfil no CM Connect ligado ao mesmo e-mail de parceiro elegível (mesma fonte).
+- **Skill badges e cursos:** ficam em plataformas separadas: Google Skills (pessoal) e Google Skills for Partners (empresa). Não achei forma documentada de juntar as duas contas. Não conferido.
+- **Credly:** mostra os badges e certificações para LinkedIn e CV, com qualquer uma das contas.
+- Não conferido: se o DRP lê o e-mail pessoal cadastrado no CM Connect e conta a certificação feita com ele. Dúvidas: cloud-partner-training@google.com
