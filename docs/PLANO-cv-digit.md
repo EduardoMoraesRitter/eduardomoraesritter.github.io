@@ -184,3 +184,14 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - O DRP da Deloitte mostra Workspace 0/100, embora haja 9 badges de Gemini no Workspace. Sinal de que o DRP ainda não liga o perfil dele a esta conta. Não conferido.
 - O DRP pede login próprio (partnerdri.com/app/login). Parei ali: o login é do Eduardo.
 - [ ] Eduardo entra no DRP; depois eu abro o "Edit" do perfil e vejo o campo do e-mail pessoal ou da conta do Google Skills
+
+### Delivery Readiness Portal: e-mail pessoal verificado e sincronização (11/12/2026)
+
+- [x] Eduardo entrou no DRP (login Google → Microsoft da Deloitte; a senha foi dele)
+- [x] Causa achada: o e-mail pessoal estava cadastrado no perfil DELERSPL0, mas não verificado
+- [x] "Resend Verification Email" → e-mail de partner-drp-noreply@google.com → link aberto → "Your email has been verified successfully"
+- [x] "Sync" clicado. Aviso do portal: "Syncing technical certifications, technical trainings and use case labs in background. Please wait for a couple of minutes"
+- [ ] Depois de cerca de 3 minutos, ainda 0/100 em Workspace, Gemini Enterprise Agent Platform, Gemini Enterprise, GECX - CX Agent Studio e Cloud Run. Conferir de novo mais tarde
+- [ ] Se continuar 0: conferir quais itens contam (link "Click to see which items count towards each product score"). Os badges "Gemini in Gmail/Docs/…" são de conclusão e podem não contar
+- [ ] Maior parte dos pontos: "Delivery Experience" (55 de 100) e a ação pendente "Add Project". Preencher os projetos da Deloitte (EDP, Nós, Sonai) só com o texto aprovado pelo Eduardo
+- Produtos que fazem sentido para ele: Gemini Enterprise Agent Platform, Gemini Enterprise, GECX - CX Agent Studio, Cloud Run
