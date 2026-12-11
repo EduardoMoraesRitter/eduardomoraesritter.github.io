@@ -195,3 +195,13 @@ Pergunta do Eduardo: o Delivery Readiness Portal (partnerdri.com, perfil DELERSP
 - [ ] Se continuar 0: conferir quais itens contam (link "Click to see which items count towards each product score"). Os badges "Gemini in Gmail/Docs/…" são de conclusão e podem não contar
 - [ ] Maior parte dos pontos: "Delivery Experience" (55 de 100) e a ação pendente "Add Project". Preencher os projetos da Deloitte (EDP, Nós, Sonai) só com o texto aprovado pelo Eduardo
 - Produtos que fazem sentido para ele: Gemini Enterprise Agent Platform, Gemini Enterprise, GECX - CX Agent Studio, Cloud Run
+
+### DRP: "Add Project" (11/12/2026)
+
+- [x] Abri "Add Project". Não tem texto livre: só dá para escolher um projeto que a Deloitte já registrou no Google (código JO-…, ID de projeto do Google Cloud ou Salesforce do parceiro)
+- [x] Buscas: "Sonai", "Sonae", "social" e "comment" → "No Project Data Found". "EDP" → 10 projetos de dados (EDP Platform, Data Pillar, SFMC Uplift), nenhum de redes sociais e análise de comentários. "NOS" → só um projeto da Lendlease (não é a NOS)
+- [x] Não selecionei nada. Escolher projeto em que ele não trabalhou seria declaração falsa
+- [x] Incidente: um script meu escreveu "Deloitte" no campo "First Name" do formulário de edição do perfil. Cliquei em "Discard"; nada foi salvo. Conferido: "Hi eduardo ritter"
+- [ ] Eduardo pede ao gerente do projeto (ou ao time da aliança Deloitte–Google) o código JO-… ou o ID do projeto Google Cloud de EDP, Nós e Sonai
+- [ ] Com o código, eu busco no "Add Project", mostro a linha e só envio depois do OK dele
+- Lição: no portal, achar campo sempre pelo rótulo exato, nunca por `document.querySelector('input')`
