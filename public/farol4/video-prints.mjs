@@ -1,6 +1,6 @@
 import {similarFrames} from './frame-similarity.mjs?v=20260920-5';
-import {crc32,MAX_BYTES,MAX_LABEL} from './protocol.mjs?v=20261218-1';
-const LIMIT=MAX_BYTES;
+import {crc32,MEDIA_BYTES,MEDIA_LABEL} from './protocol.mjs?v=20261221-1';
+const LIMIT=MEDIA_BYTES;
 const encoder=new TextEncoder();
 // ZIP STORE: JPEG and PNG are already compressed. Keep image Blobs, not one huge byte array.
 export async function imagesZip(entries,name='prints.zip'){
@@ -18,7 +18,7 @@ export async function imagesZip(entries,name='prints.zip'){
  }
  const dirSize=directory.reduce((n,b)=>n+b.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);
  e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,dirSize,true);e.setUint32(16,offset,true);
- if(offset+dirSize+22>LIMIT)throw Error(`O ZIP ultrapassa ${MAX_LABEL}. Aumente o intervalo ou escolha JPEG.`);
+ if(offset+dirSize+22>LIMIT)throw Error(`O ZIP ultrapassa ${MEDIA_LABEL}. Aumente o intervalo ou escolha JPEG.`);
  return new File([...body,...directory,end],name,{type:'application/zip'});
 }
 function waitMedia(video,event,signal,action){
@@ -74,7 +74,7 @@ export async function videoPrints(file,{interval=1,png=false,compact=false,maxDi
    if(previewOnly)return {original,optimized:blob,width,height,originalWidth:canvas.width,originalHeight:canvas.height,estimatedBytes:count*(blob.size+200),captures:count};
    originalBytes+=original.size;imageBytes+=blob.size;
    size+=blob.size+200;
-   if(size>LIMIT-100000)throw Error(`Os prints ultrapassam ${MAX_LABEL}. Aumente o intervalo ou escolha JPEG.`);
+   if(size>LIMIT-100000)throw Error(`Os prints ultrapassam ${MEDIA_LABEL}. Aumente o intervalo ou escolha JPEG.`);
    entries.push({name:`prints/print-${String(i+1).padStart(6,'0')}.${blob.type==='image/png'?'png':'jpg'}`,blob});times.push(at);
    onProgress(`${i+1}/${count} capturas analisadas · ${times.length} mantidas · ${discarded} descartadas · ${(size/1e6).toFixed(1)} MB`);
    await new Promise(resolve=>setTimeout(resolve,0));

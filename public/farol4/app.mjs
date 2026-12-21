@@ -1,12 +1,12 @@
-import {videoAudio} from './video-audio.mjs?v=20261218-1';
-import {videoPrints} from './video-prints.mjs?v=20261218-1';
+import {videoAudio} from './video-audio.mjs?v=20261221-1';
+import {videoPrints} from './video-prints.mjs?v=20261221-1';
 import {recoveryAction,canRetryReception} from './adaptive-recovery.mjs?v=20261009-1';
-import {FileSender,PartReceiver,PART_SIZE} from './parts.mjs?v=20261218-1';
+import {FileSender,PartReceiver,PART_SIZE} from './parts.mjs?v=20261221-1';
 import {TransferClock,elapsed,dataSize} from './transfer-clock.mjs?v=20260909-5';
 
 import {cameraConstraints,syncCameraAspect} from './camera-view.mjs?v=20260914-1';
 
-import {Receiver,readMeta,ranges,parseRanges,newPairCode,MAX_BYTES,MAX_LABEL} from './protocol.mjs?v=20261218-1';
+import {Receiver,readMeta,ranges,parseRanges,newPairCode,MAX_BYTES,MAX_LABEL} from './protocol.mjs?v=20261221-1';
 
 import {ReturnChannel} from './realtime.mjs?v=20261118-5';
 

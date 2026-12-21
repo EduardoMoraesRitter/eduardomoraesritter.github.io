@@ -132,6 +132,10 @@ Mesmo método das medidas anteriores. Arquivo de 200 KB, 12 quadros/s, mediana d
 - **Compatibilidade:** o receptor precisa estar nesta versão para ler blocos binários. Na página, desligar "Formato binário" volta o bloco para 600 em texto; escolher 880 liga o binário. O teste de leitura usa no máximo 600 bytes.
 - Detalhes: [`docs/teste-binario-2026-11-18.md`](docs/teste-binario-2026-11-18.md) e [`docs/PLANO-farol4-binario.md`](docs/PLANO-farol4-binario.md).
 
+### Limite de 1 GB (21/12/2026)
+
+O limite por arquivo subiu para 1 GB. O teste no Chrome passou com 1 GB (1.136.364 blocos, retomada, hash e exportação). Na taxa medida com câmera simulada, 1 GB leva cerca de 9 h 23 min. Prints de vídeo e áudio extraído ficam em 200 MB.
+
 ### Limite de 200 MB (18/12/2026)
 
 O limite por arquivo subiu de 100 MB para 200 MB. O teste no Chrome passou com 200 MB (227.273 blocos, retomada, hash e exportação). A transmissão de 150 MB leva cerca de 1 h 27 min na conta da página; ainda não foi feita entre aparelhos reais. Detalhes em [`public/farol4/SOBRE.md`](public/farol4/SOBRE.md).

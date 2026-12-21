@@ -1,4 +1,4 @@
-import {b64,unb64} from './protocol.mjs?v=20261218-1';
+import {b64,unb64} from './protocol.mjs?v=20261221-1';
 export function pairPacket({url,key,code,file}){
   return 'F4|P|'+b64(new TextEncoder().encode(JSON.stringify({url,key,code,file})));
 }

@@ -1,8 +1,11 @@
 // Farol 4: numbered RGB blocks. No file contents are sent through Realtime.
-// Raised from 100 MB on 18/12/2026. Files are read in slices and stored in 1 MiB pages, so the
-// limit guards transfer time and phone storage, not memory.
-export const MAX_BYTES = 200_000_000;
-export const MAX_LABEL = '200 MB';
+// 100 MB until 18/12/2026, 200 MB until 21/12/2026. Files are read in slices and stored in 1 MiB
+// pages, so the limit guards transfer time and phone storage, not memory.
+export const MAX_BYTES = 1_000_000_000;
+export const MAX_LABEL = '1 GB';
+// Video prints and extracted audio are assembled in the browser before sending: they keep 200 MB.
+export const MEDIA_BYTES = 200_000_000;
+export const MEDIA_LABEL = '200 MB';
 export const MAX_BLOCKS = Math.ceil(MAX_BYTES / 256); // smallest block size
 export const BATCH = 512;
 const enc = new TextEncoder();
