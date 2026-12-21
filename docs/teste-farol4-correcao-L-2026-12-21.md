@@ -39,7 +39,7 @@ Leitura: a única diferença apareceu na mistura de cores. Entre 20% e 21% de mi
 
 ## Proposta
 
-1. Pôr o L como opção nos ajustes (bloco de 1.156 bytes, "mais dados, leitura mais sensível à cor"), sem virar padrão.
-2. Testar M e L com os dois celulares, no mesmo lugar, e comparar os blocos novos por segundo.
-3. Se o L ler igual, virar padrão: +29% na teoria.
-4. De graça, sem risco: o M cabe 896 bytes no mesmo QR, e hoje o Farol usa 880 (+1,8%).
+1. [x] Pôr o L como opção nos ajustes, sem virar padrão. Feito em 21/12/2026: "Bytes por bloco" ganhou a opção "1.156 · teste · correção L". Teste no Chrome: arquivo de 40 KB, QR de 113 × 113, 35 blocos lidos pelo leitor do app, hash conferido, arquivo idêntico.
+2. [ ] Testar M e L com os dois celulares, no mesmo lugar, e comparar os blocos novos por segundo.
+3. [ ] Se o L ler igual, virar padrão: +29% na teoria.
+4. [ ] De graça, sem risco: o M cabe 896 bytes no mesmo QR, e hoje o Farol usa 880 (+1,8%).

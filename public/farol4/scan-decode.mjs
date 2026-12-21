@@ -1,5 +1,5 @@
 // Pure helpers for reading QR frames. The reader itself runs in scan-worker.mjs.
-import {pairFromLink} from './pairing.mjs?v=20261204-1';
+import {pairFromLink} from './pairing.mjs?v=20261221-2';
 
 // Copies one colour channel of an RGBA frame into a greyscale RGBA image, as the reader expects.
 export function channelImage(src, ch, out = new Uint8ClampedArray(src.length)) {

@@ -1,5 +1,5 @@
-import {imagesZip} from './video-prints.mjs?v=20261221-1';
-import {MEDIA_BYTES,MEDIA_LABEL} from './protocol.mjs?v=20261221-1';
+import {imagesZip} from './video-prints.mjs?v=20261221-2';
+import {MEDIA_BYTES,MEDIA_LABEL} from './protocol.mjs?v=20261221-2';
 export async function videoAudio(file,{signal,onProgress=()=>{}}={}){
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio||!window.MediaRecorder)throw Error('Este navegador não oferece extração de áudio. Tente Chrome ou Safari atualizado.');

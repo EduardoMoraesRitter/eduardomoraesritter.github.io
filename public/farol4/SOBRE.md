@@ -199,6 +199,14 @@ No desktop, o QR ocupa quase toda a altura e as informações ficam na lateral. 
 
 O receptor mostra bytes/MB recebidos, tempo total desde o primeiro bloco, tempo com a câmera ativa em recepção e tempo em pausas/interrupções. O tempo total inclui o intervalo entre fechar e reabrir a página; a recepção ativa exclui pausa, câmera desligada e página oculta. Câmera ligada sem novos blocos ainda conta como tempo de recepção ativa. A contagem é persistida junto ao progresso e congelada ao verificar a conclusão. Arquivos antigos não têm histórico retroativo; a interface informa essa limitação.
 
+## Opção de correção L: 1.156 bytes por QR (21/12/2026)
+
+Em "Bytes por bloco" há a opção "1.156 · teste · correção L". O QR continua com 113 × 113 quadradinhos, mas usa o nível de correção L (recupera 7% do código) em vez do M (15%). Cabem 1.156 bytes de arquivo em vez de 880: +31% por QR.
+
+- Risco: no teste com imagem simulada, L quebrou antes do M quando as cores se misturam (21% de mistura: L leu 4 de 24, M leu 24 de 24). Relatório: `docs/teste-farol4-correcao-L-2026-12-21.md`.
+- O receptor não precisa de ajuste: o leitor descobre o nível sozinho. Mas os dois aparelhos precisam estar nesta versão, porque a versão antiga recusa blocos acima de 880 bytes.
+- Falta o teste com dois celulares. Se ler igual ao M, vira padrão.
+
 ## Arquivos de até 1 GB (21/12/2026)
 
 O limite subiu para 1.000.000.000 bytes. A forma de ler, guardar e conferir é a mesma das seções abaixo. Prints de vídeo e áudio extraído continuam com 200 MB, porque são montados no navegador antes do envio.

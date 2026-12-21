@@ -42,3 +42,9 @@ test('the QR with the link stays small', () => {
   const modules = (s) => { const q = qrcode(0, 'M'); q.addData(s); q.make(); return q.getModuleCount(); };
   assert.ok(modules(pairLink(base, p)) <= modules(pairPacket(p)) + 8, 'at most 2 QR versions larger');
 });
+
+test('the pairing link accepts the 1156-byte blocks of correction L', () => {
+  const l = {...p, file: 'b'.repeat(64) + ':1156'};
+  assert.deepEqual(readPair(pairFromLink(pairLink(base, l))), l);
+  assert.equal(readPair(pairFromLink(pairLink(base, {...p, file: 'b'.repeat(64) + ':1157'}))), null);
+});

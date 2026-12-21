@@ -1,12 +1,12 @@
-import {videoAudio} from './video-audio.mjs?v=20261221-1';
-import {videoPrints} from './video-prints.mjs?v=20261221-1';
+import {videoAudio} from './video-audio.mjs?v=20261221-2';
+import {videoPrints} from './video-prints.mjs?v=20261221-2';
 import {recoveryAction,canRetryReception} from './adaptive-recovery.mjs?v=20261009-1';
-import {FileSender,PartReceiver,PART_SIZE} from './parts.mjs?v=20261221-1';
+import {FileSender,PartReceiver,PART_SIZE} from './parts.mjs?v=20261221-2';
 import {TransferClock,elapsed,dataSize} from './transfer-clock.mjs?v=20260909-5';
 
 import {cameraConstraints,syncCameraAspect} from './camera-view.mjs?v=20260914-1';
 
-import {Receiver,readMeta,ranges,parseRanges,newPairCode,MAX_BYTES,MAX_LABEL} from './protocol.mjs?v=20261221-1';
+import {Receiver,readMeta,ranges,parseRanges,newPairCode,MAX_BYTES,MAX_LABEL,qrLevel} from './protocol.mjs?v=20261221-2';
 
 import {ReturnChannel} from './realtime.mjs?v=20261118-5';
 
@@ -15,16 +15,16 @@ import {EventRate,screenDetail,confirmedDetail,readDetail} from './speed-meter.m
 import {overlayQuad,overlayState,drawOverlay} from './qr-overlay.mjs?v=20261113-1';
 import {speedAdvice,adviceBadge,clampFps,FPS_MIN,FPS_MAX} from './speed-advice.mjs?v=20261118-1';
 import {newControlState,decideSpeed} from './speed-controller.mjs?v=20261217-1';
-import {splitChannels,packetsFrom,isBinaryPacket} from './scan-decode.mjs?v=20261204-1';
+import {splitChannels,packetsFrom,isBinaryPacket} from './scan-decode.mjs?v=20261221-2';
 
-import {readPair,pairLink,pairFromLink} from './pairing.mjs?v=20261204-1';
+import {readPair,pairLink,pairFromLink} from './pairing.mjs?v=20261221-2';
 
 import {TransferRate,duration,needsRecovery} from './transfer-rate.mjs?v=20260909-8';
 import {sendProgress,fileSummary} from './send-progress.mjs?v=20261118-4';
 
 import {PauseState} from './pause-state.mjs?v=20261009-1';
 
-import {readSession,writeSession} from './session-store.mjs?v=20261118-3';
+import {readSession,writeSession} from './session-store.mjs?v=20261221-2';
 
 import {diagnoseTransfer} from './diagnostics.mjs?v=20260909-3';
 
@@ -198,7 +198,8 @@ const CELL=6,QUIET=4;
 
 function render(texts) {
 
-  const grids=texts.map(text=>{const qr=window.qrcode(0,'M');qr.addData(text);qr.make();return qr;});
+  const level=qrLevel(sender?.meta?.bs||0);
+  const grids=texts.map(text=>{const qr=window.qrcode(0,level);qr.addData(text);qr.make();return qr;});
 
   const count=Math.max(...grids.map(q=>q.getModuleCount())),size=(count+QUIET*2)*CELL;
 
@@ -354,7 +355,7 @@ async function prepare(){calibration.cancel();
 }
 
 $('file').onchange=()=>{file=$('file').files[0];prepare();};
-// Blocks of 880 bytes only fit in the binary format, so the two controls stay in step.
+// Blocks above 600 bytes only fit in the binary format, so the two controls stay in step.
 $('blockSize').onchange=()=>{if(Number($('blockSize').value)>600)$('binaryFormat').checked=true;prepare();};
 $('binaryFormat').onchange=()=>{if(!$('binaryFormat').checked&&Number($('blockSize').value)>600)$('blockSize').value='600';prepare();};
 

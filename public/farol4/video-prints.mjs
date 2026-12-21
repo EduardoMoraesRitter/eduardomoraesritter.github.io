@@ -1,5 +1,5 @@
 import {similarFrames} from './frame-similarity.mjs?v=20260920-5';
-import {crc32,MEDIA_BYTES,MEDIA_LABEL} from './protocol.mjs?v=20261221-1';
+import {crc32,MEDIA_BYTES,MEDIA_LABEL} from './protocol.mjs?v=20261221-2';
 const LIMIT=MEDIA_BYTES;
 const encoder=new TextEncoder();
 // ZIP STORE: JPEG and PNG are already compressed. Keep image Blobs, not one huge byte array.

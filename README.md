@@ -132,6 +132,10 @@ Mesmo método das medidas anteriores. Arquivo de 200 KB, 12 quadros/s, mediana d
 - **Compatibilidade:** o receptor precisa estar nesta versão para ler blocos binários. Na página, desligar "Formato binário" volta o bloco para 600 em texto; escolher 880 liga o binário. O teste de leitura usa no máximo 600 bytes.
 - Detalhes: [`docs/teste-binario-2026-11-18.md`](docs/teste-binario-2026-11-18.md) e [`docs/PLANO-farol4-binario.md`](docs/PLANO-farol4-binario.md).
 
+### Opção de correção L (21/12/2026)
+
+"Bytes por bloco" ganhou "1.156 · teste · correção L": mesmo QR de 113 × 113, +31% de dados por QR. É mais sensível à mistura de cores na câmera. Falta testar com dois celulares antes de virar padrão.
+
 ### Limite de 1 GB (21/12/2026)
 
 O limite por arquivo subiu para 1 GB. O teste no Chrome passou com 1 GB (1.136.364 blocos, retomada, hash e exportação). Na taxa medida com câmera simulada, 1 GB leva cerca de 9 h 23 min. Prints de vídeo e áudio extraído ficam em 200 MB.

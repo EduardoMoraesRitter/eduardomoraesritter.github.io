@@ -28,7 +28,12 @@ export function crc32(bytes) {
 // Binary block format (Farol 4, not Farol 5): 'F5B' + first 4 bytes of the file hash + uint32 index +
 // uint32 CRC32 of the data + the data. 15 bytes of header instead of ~90 characters,
 // and no base64: about 47% more data in the same QR size. Metadata stays as text.
-export const MAX_BLOCK_BYTES = 880;
+export const MAX_BLOCK_BYTES = 1156;
+// Error correction per block size. M (15% recovery) holds 880 bytes in a 113-module QR;
+// L (7% recovery) holds 1156 bytes in the same QR, but breaks sooner when the colours bleed
+// into each other on the camera (tests of 21/12/2026). L is an option, not the default.
+export const L_BLOCK_BYTES = 1156;
+export const qrLevel = (bs) => (bs > 880 ? 'L' : 'M');
 export const BIN_HEADER = 15;
 export function fileTag(hash) { return Uint8Array.from(hash.slice(0,8).match(/../g), h => parseInt(h,16)); }
 export function packBinaryBlock(meta, index, data) {

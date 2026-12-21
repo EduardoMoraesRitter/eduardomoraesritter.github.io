@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {packBinaryBlock, parseBinaryBlock, isBinaryBlock, fileTag, latin1, crc32, validMeta, BIN_HEADER, MAX_BLOCK_BYTES} from '../public/farol4/protocol.mjs';
+import {packBinaryBlock, parseBinaryBlock, isBinaryBlock, fileTag, latin1, crc32, validMeta, BIN_HEADER, MAX_BLOCK_BYTES, L_BLOCK_BYTES, qrLevel} from '../public/farol4/protocol.mjs';
 import {packetsFrom, isBinaryPacket} from '../public/farol4/scan-decode.mjs';
 
 const require = createRequire(import.meta.url);
@@ -45,11 +45,29 @@ test('a corrupted data byte no longer matches its CRC', () => {
   assert.notEqual(crc32(p.data), p.crc);
 });
 
-test('metadata accepts blocks up to 880 bytes and no more', () => {
-  assert.equal(MAX_BLOCK_BYTES, 880);
+test('metadata accepts blocks up to 1156 bytes and no more', () => {
+  assert.equal(MAX_BLOCK_BYTES, 1156);
+  assert.ok(validMeta(metaFor(1156, 100000)));
   assert.ok(validMeta(metaFor(880, 100000)));
   assert.ok(validMeta(metaFor(600, 100000)));
-  assert.equal(validMeta(metaFor(881, 100000)), false);
+  assert.equal(validMeta(metaFor(1157, 100000)), false);
+});
+
+test('error correction is M up to 880 bytes and L above', () => {
+  assert.equal(qrLevel(256), 'M');
+  assert.equal(qrLevel(880), 'M');
+  assert.equal(qrLevel(L_BLOCK_BYTES), 'L');
+});
+
+test('a 1156-byte block with correction L fits the same QR as an 880-byte block with M', () => {
+  const modules = (s, level) => { const q = qrcode(0, level); q.addData(s); q.make(); return q.getModuleCount(); };
+  const m880 = latin1(packBinaryBlock(metaFor(880, 1e6), 12345, data(880)));
+  const l1156 = latin1(packBinaryBlock(metaFor(1156, 1e6), 12345, data(1156)));
+  assert.equal(modules(m880, 'M'), 113);
+  assert.equal(modules(l1156, qrLevel(1156)), 113);
+  // The measuring check can fail: one more byte, or M instead of L, needs a bigger QR.
+  assert.ok(modules(latin1(packBinaryBlock(metaFor(1157, 1e6), 1, data(1157))), 'L') > 113);
+  assert.ok(modules(l1156, 'M') > 113);
 });
 
 test('the scanner keeps binary blocks as bytes and text packets as text', () => {
