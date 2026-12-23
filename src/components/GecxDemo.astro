@@ -801,7 +801,9 @@
         if(attempt!==generation||!active)return;
         if(typeof messenger.presenter?.toggleBidiSession!=='function')throw {kind:'sdk-load'};
         phase='connecting';status.textContent=t('connecting');
-        const stream=await messenger.presenter.toggleBidiSession(true);
+        // Microfone padrão do sistema: sozinho, o Chrome pode escolher um virtual, que só manda silêncio.
+        // Navegador sem esse identificador: o componente repete o pedido sem ele.
+        const stream=await messenger.presenter.toggleBidiSession(true,{audioDeviceId:'default'});
         if(attempt!==generation||!active){stream?.getTracks().forEach(track=>track.stop());if(!active)messenger.presenter?.terminateBidiClient?.();return;}
         if(!stream){showError({kind:'empty-stream'});return;}
         mediaStream=stream;startMeter(stream);mute.hidden=false;mute.setAttribute('aria-pressed','false');mute.setAttribute('aria-label',t('muteOn'));mute.title=t('muteOn');document.getElementById('mute-slash').setAttribute('hidden','');
