@@ -53,10 +53,16 @@
       </div>
     </div>
 
+    <div id="meters" class="gcx-meters" hidden>
+      <div id="meter-user" class="gcx-meter"><span class="gcx-meter-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="meter-user-label">Você</span></div>
+      <p id="mic-silent" role="status"></p>
+      <div id="meter-agent" class="gcx-meter"><span id="meter-agent-label">Assistente</span><span class="gcx-meter-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+
     <div id="chat-view" class="gcx-chat-view" role="tabpanel" aria-labelledby="chat-tab" hidden>
       <div id="chat-log" class="gcx-chat-log" role="log" aria-label="Mensagens da conversa" aria-live="polite"><p id="chat-empty" class="gcx-chat-empty" data-i18n="gecx.demo.chatEmpty">Escreva para o mesmo assistente.<br />Use apenas dados fictícios neste teste.</p></div>
       <p id="chat-status" role="status"></p>
-      <form id="chat-form" class="gcx-chat-form"><label class="gcx-sr-only" for="chat-input" data-i18n="gecx.demo.yourMessage">A sua mensagem</label><textarea id="chat-input" rows="2" maxlength="4000" placeholder="Escreva a sua mensagem…" data-i18n-placeholder="gecx.demo.chatPlaceholder" required></textarea><button id="chat-send" type="submit" data-i18n="gecx.demo.send" disabled>Enviar</button></form>
+      <form id="chat-form" class="gcx-chat-form"><label class="gcx-sr-only" for="chat-input" data-i18n="gecx.demo.yourMessage">A sua mensagem</label><textarea id="chat-input" rows="1" enterkeyhint="send" maxlength="4000" placeholder="Escreva a sua mensagem…" data-i18n-placeholder="gecx.demo.chatPlaceholder" required></textarea><button id="chat-send" type="submit" aria-label="Enviar" title="Enviar" data-i18n-aria="gecx.demo.send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
     </div>
 
     <div id="history-view" class="gcx-history-view" role="region" aria-labelledby="history-view-title" hidden>
@@ -189,6 +195,18 @@
   #timer:not(:empty)::before { content: '·'; margin-right: 10px; }
   .gcx-transcript { max-height: 108px; overflow-y: auto; scrollbar-width: thin; padding-inline: 4px; font-size: 0.92rem; color: var(--d-muted); line-height: 1.6; overflow-wrap: anywhere; }
 
+  /* Medidores da chamada: quem está mandando som agora. */
+  .gcx-meters { position: absolute; inset: auto 24px 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-size: 0.8rem; color: var(--d-muted); pointer-events: none; }
+  .gcx-meter { --level: 0; display: flex; flex: none; align-items: center; gap: 10px; min-height: 28px; }
+  .gcx-meter-bars { display: flex; align-items: center; gap: 3px; height: 28px; }
+  .gcx-meter-bars i { width: 4px; height: calc(4px + 24px * var(--level) * var(--part)); border-radius: 2px; background: #509a99; transition: height 60ms linear; }
+  #meter-agent .gcx-meter-bars i { background: #4b9dcc; }
+  .gcx-meter-bars i:nth-child(1), .gcx-meter-bars i:nth-child(5) { --part: .45; }
+  .gcx-meter-bars i:nth-child(2), .gcx-meter-bars i:nth-child(4) { --part: .75; }
+  .gcx-meter-bars i:nth-child(3) { --part: 1; }
+  #mic-silent { flex: 1; min-width: 0; text-align: center; line-height: 1.4; color: var(--text-1); overflow-wrap: anywhere; }
+  .gcx-voice-view:has(~ .gcx-meters:not([hidden])) { padding-bottom: 52px; }
+
   .gcx-toolbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px 12px; padding: 20px; border-top: 1px solid var(--d-line); }
   .gcx-agent { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .gcx-avatar { width: 42px; height: 42px; flex: none; padding: 5px; background: var(--bg); border: 1px solid var(--d-line); border-radius: 50%; }
@@ -223,11 +241,12 @@
   .gcx-chat-form button:hover:not(:disabled),
   .gcx-diagnostics button:hover { border-color: var(--accent); }
 
-  .gcx-chat-view { display: flex; flex-direction: column; height: 100%; padding: 24px 24px 0; gap: 12px; }
-  .gcx-chat-log { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
-  .gcx-chat-message { max-width: min(85%, 620px); padding: 12px 16px; border: 1px solid var(--d-line); border-radius: 14px; background: var(--bg); line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
-  .gcx-chat-message[data-role="user"] { align-self: flex-end; border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
-  .gcx-chat-message strong { display: block; font-size: 0.72rem; margin-bottom: 3px; color: var(--d-muted); }
+  .gcx-chat-view { display: flex; flex-direction: column; height: 100%; padding: 24px 24px 16px; gap: 10px; }
+  .gcx-chat-log { flex: 1; min-height: 0; overflow-y: auto; padding: 8px max(8px, calc((100% - 760px) / 2)); display: flex; flex-direction: column; gap: 18px; scrollbar-width: thin; }
+  .gcx-chat-message { max-width: 100%; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .gcx-chat-message[data-role="user"] { align-self: flex-end; max-width: min(80%, 560px); padding: 10px 16px; border-radius: 20px 20px 6px 20px; background: var(--d-raised); }
+  /* O lado e o balão já dizem quem falou; o nome fica para o leitor de tela. */
+  .gcx-chat-message strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .gcx-chat-empty { margin: auto; color: var(--d-muted); text-align: center; line-height: 1.7; }
   .gcx-gate { display: grid; gap: 8px; margin: 0 0 16px; padding: 14px; border: 1px solid var(--d-line); border-radius: 10px; }
   .gcx-gate[hidden] { display: none; }
@@ -237,9 +256,15 @@
   .gcx-gate-row button { padding: 10px 16px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); color: inherit; font: inherit; cursor: pointer; }
   .gcx-gate-row button:disabled { opacity: .6; cursor: default; }
   .gcx-gate p { margin: 0; min-height: 1.2em; }
-  .gcx-chat-form { display: flex; gap: 8px; align-items: flex-end; }
-  .gcx-chat-form textarea { flex: 1; min-width: 0; min-height: 54px; max-height: 120px; resize: vertical; padding: 12px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); }
-  #chat-status { min-height: 22px; color: var(--d-muted); font-size: 0.84rem; }
+  .gcx-chat-form { display: flex; gap: 8px; align-items: flex-end; width: 100%; max-width: 760px; margin-inline: auto; padding: 6px 6px 6px 18px; border: 1px solid var(--d-line); border-radius: 26px; background: var(--bg); transition: border-color 150ms; }
+  .gcx-chat-form:focus-within { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .gcx-chat-form textarea { flex: 1; min-width: 0; field-sizing: content; min-height: 40px; max-height: 140px; resize: none; padding: 9px 0; border: 0; background: none; line-height: 22px; scrollbar-width: thin; }
+  .gcx-demo .gcx-chat-form textarea:focus-visible { outline: none; }
+  .gcx-demo #chat-send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; border: 0; border-radius: 50%; color: var(--d-solid-ink); background: var(--d-solid); transition: opacity 150ms; }
+  .gcx-demo #chat-send:hover:not(:disabled) { opacity: .82; }
+  .gcx-demo #chat-send:disabled { cursor: default; opacity: .3; }
+  #chat-send svg { width: 20px; height: 20px; }
+  #chat-status { min-height: 20px; text-align: center; color: var(--d-muted); font-size: 0.8rem; }
   .gcx-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
   /* Mantém uma única vista do SDK montada: trocar de modo nunca reconstrói a lista interna. */
@@ -312,7 +337,7 @@
     .gcx-shell { border-radius: 16px; }
     .gcx-settings-row { padding: 16px 16px 0; }
     .gcx-voice-view { padding: 24px 16px 12px; }
-    .gcx-chat-view { padding: 18px 16px 0; }
+    .gcx-chat-view { padding: 18px 16px 14px; }
     .gcx-toolbar { grid-template-columns: 1fr; justify-items: center; padding: 18px 16px; gap: 16px; }
     .gcx-toolbar-actions { grid-column: auto; flex-wrap: wrap; }
     .gcx-agent { justify-content: center; }
@@ -381,6 +406,7 @@
         copyOk: 'Diagnóstico copiado.',
         copyFail: 'Não foi possível copiar. Selecione o registro manualmente.',
         noEvents: 'Ainda sem eventos.',
+        micSilent: 'Nenhum som chegou de:',
         histEmpty: 'Nenhuma conversa guardada ainda.',
         histBlocked: 'Este navegador não permite guardar o histórico.',
         histConfirm: 'Apagar todas as conversas guardadas neste navegador?',
@@ -435,6 +461,7 @@
         copyOk: 'Diagnostics copied.',
         copyFail: 'Could not copy. Select the log manually.',
         noEvents: 'No events yet.',
+        micSilent: 'No sound received from:',
         histEmpty: 'No saved conversations yet.',
         histBlocked: 'This browser does not allow saving the history.',
         histConfirm: 'Delete all conversations saved in this browser?',
@@ -615,10 +642,14 @@
       cancelAnimationFrame(meterFrame);meterFrame=undefined;
       meterSource?.disconnect();meterSource=undefined;meterAnalyser=undefined;meterSamples=undefined;
       if(meterContext&&meterContext.state!=='closed')meterContext.close().catch(()=>{});
-      meterContext=undefined;outputLevel=0;outputAt=0;userAt=0;smoothLevel=0;lastMeterPaint=0;
+      meters.hidden=true;meterContext=undefined;outputLevel=0;outputAt=0;userAt=0;smoothLevel=0;lastMeterPaint=0;
     }
+    const meters=document.getElementById('meters'), meterUser=document.getElementById('meter-user'), meterAgent=document.getElementById('meter-agent'), micSilent=document.getElementById('mic-silent');
     function startMeter(stream){
       stopMeter();
+      document.getElementById('meter-user-label').textContent=t('you');document.getElementById('meter-agent-label').textContent=t('agent');
+      micSilent.textContent='';meters.hidden=false;
+      let heard=false, listeningFrom=0;
       try{
         // Analysis only: never connect this microphone source to the speakers.
         meterContext=new (window.AudioContext||window.webkitAudioContext)();
@@ -638,6 +669,11 @@
         const assistantSpeaking=outputAt>0&&now-outputAt<250;
         const voiceEnergy=Math.min(1,Math.sqrt(rms)*3.3);
         const incoming=assistantSpeaking?outputLevel:0;
+        meterUser.style.setProperty('--level',voiceEnergy.toFixed(3));meterAgent.style.setProperty('--level',incoming.toFixed(3));
+        // Avisa só se nada chegou desde o início: microfone errado ou desligado.
+        if(rms>.001){heard=true;micSilent.textContent='';}
+        if(!connected||muted)listeningFrom=now;
+        else if(!heard&&meterAnalyser&&!micSilent.textContent&&now-(listeningFrom||=now)>5000)micSilent.textContent=t('micSilent')+' '+(stream.getAudioTracks()[0]?.label||'?');
         const breath=connected&&!muted ? .055+Math.sin(now/600)*.025 : 0;
         const target=Math.max(voiceEnergy,incoming,breath);
         smoothLevel+=(target-smoothLevel)*(target>smoothLevel ? .4 : .15);
@@ -775,6 +811,11 @@
       if(!chatBusy||demo.dataset.mode!=='chat')return;
       const text=(detail?.messages||[]).filter(m=>m.type==='text'&&typeof m.text==='string').map(m=>m.text).join('\n');
       if(text){chatResponseCount++;addChatMessage('agent',text);chatStatus.textContent=t('chatReceived');if(['response-timeout','chat-response-timeout'].includes(error.dataset.kind))clearError();}
+    });
+    chatInput.addEventListener('keydown',event=>{
+      // Enter envia; Shift+Enter quebra a linha. Não corta acento ou texto em composição.
+      if(event.key!=='Enter'||event.shiftKey||event.isComposing)return;
+      event.preventDefault();if(!chatSend.disabled&&chatInput.value.trim())document.getElementById('chat-form').requestSubmit();
     });
     document.getElementById('chat-form').addEventListener('submit',async event=>{
       event.preventDefault();const text=chatInput.value.trim();if(!text||chatBusy||active||pendingStart||!ready)return;
