@@ -22,7 +22,7 @@ import '../styles/global.css';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Helpdesk com IA — Eduardo Ritter</title>
-  <meta name="description" content="Agente de helpdesk construído no Gemini Enterprise CX: o que resolve, como funciona, que stack usa e uma demonstração por voz ou chat no navegador." />
+  <meta name="description" content="Service Desk de IT construído no Gemini Enterprise CX: o que resolve, como funciona, que stack usa e uma demonstração por voz ou chat no navegador." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Aplica tema antes de renderizar (evita flash) -->
@@ -41,6 +41,7 @@ import '../styles/global.css';
 
   <script is:inline defer src="/gemini-cx-demo/diagnostics.js"></script>
   <script is:inline defer src="/gemini-cx-demo/session-auth.js"></script>
+  <script is:inline defer src="/gemini-cx-demo/history.js"></script>
   <script is:inline defer src="https://www.gstatic.com/chat-messenger/sdk/prod/latest/chat-messenger.js"></script>
   <link rel="stylesheet" href="https://www.gstatic.com/chat-messenger/sdk/prod/latest/themes/chat-messenger-default.css" />
 </head>
@@ -58,10 +59,10 @@ import '../styles/global.css';
       <div class="container">
         <p class="label gcx-kicker" data-i18n="gecx.kicker">PROJETO · ATENDIMENTO COM IA</p>
         <h1 class="gcx-title" data-i18n="gecx.title">Um helpdesk que atende por voz.</h1>
-        <p class="gcx-lead" data-i18n="gecx.lead">Agente de suporte interno construído no Gemini Enterprise CX, a plataforma de Customer Experience do Google. Esta página explica o que ele faz e como foi montado. A demonstração fica no fim, quando você já souber o que está testando.</p>
+        <p class="gcx-lead" data-i18n="gecx.lead">Service Desk de IT construído no Gemini Enterprise CX, a plataforma de Customer Experience do Google. Esta página explica o que ele faz e como foi montado. A demonstração fica no fim, quando você já souber o que está testando.</p>
         <ul class="gcx-facts">
-          <li data-i18n="gecx.fact1">Voz e texto na mesma sessão</li>
-          <li data-i18n="gecx.fact2">Respostas fundamentadas numa base própria</li>
+          <li data-i18n="gecx.fact1">Dez agentes, uma conversa só</li>
+          <li data-i18n="gecx.fact2">Voz e texto com o mesmo assistente</li>
           <li data-i18n="gecx.fact3">Ambiente de teste com dados fictícios</li>
         </ul>
         <a class="gcx-jump" href="#demonstracao" data-i18n="gecx.jump">Pular para a demonstração ↓</a>
@@ -77,8 +78,8 @@ import '../styles/global.css';
         </div>
         <div class="gcx-two-col">
           <div class="gcx-prose">
-            <p data-i18n="gecx.what.p1">Gemini Enterprise CX é a plataforma de atendimento do Google. O agente é descrito no CX Agent Studio, recebe as fontes de conhecimento e as ferramentas que pode chamar, e vira um deployment publicado. O navegador conversa com esse deployment pelo widget web oficial, que cuida da autorização, do streaming de áudio e da reprodução das respostas.</p>
-            <p data-i18n="gecx.what.p2">O agente deste projeto é um helpdesk interno. Ele nasceu como prova de conceito para resolver o primeiro nível de suporte: acesso ao portal, redefinição de senha, VPN fora do ar e situação de um chamado. Quando a orientação não resolve, ele encaminha para uma fila humana.</p>
+            <p data-i18n="gecx.what.p1">Gemini Enterprise CX é a plataforma de atendimento do Google. Os agentes são descritos no CX Agent Studio, recebem as ferramentas que podem chamar e viram um deployment publicado. O navegador conversa com esse deployment pelo widget web oficial, que cuida da autorização, do streaming de áudio e da reprodução das respostas.</p>
+            <p data-i18n="gecx.what.p2">O assistente deste projeto é um Service Desk de IT. Ele trata o primeiro nível de suporte: VPN e Wi-Fi, impressoras e portátil, Outlook e Teams, palavra-passe e MFA, e os chamados do colaborador. Quando a orientação não resolve, ele abre um chamado ou passa o caso para um técnico.</p>
           </div>
           <div class="gcx-aside">
             <article class="gcx-card">
@@ -87,7 +88,7 @@ import '../styles/global.css';
             </article>
             <article class="gcx-card">
               <h3 data-i18n="gecx.solves.title">O que resolve</h3>
-              <p data-i18n="gecx.solves.text">Respostas apoiadas em documentos reais em vez de texto genérico, o mesmo agente atendendo por voz e por escrita, e um critério explícito para saber quando parar de tentar e chamar uma pessoa.</p>
+              <p data-i18n="gecx.solves.text">Respostas apoiadas em FAQs em vez de texto genérico, identificação antes de mostrar dados de alguém e um critério explícito para saber quando parar de tentar e chamar uma pessoa.</p>
             </article>
           </div>
         </div>
@@ -107,24 +108,24 @@ import '../styles/global.css';
             <p data-i18n="gecx.how.s1.text">O SDK do Google pede o token a um token broker com reCAPTCHA. Esta página não guarda credencial e não fala direto com a API do serviço.</p>
           </li>
           <li class="reveal-item" style="--delay:.1s">
-            <h3 data-i18n="gecx.how.s2.title">Uma sessão, dois modos</h3>
-            <p data-i18n="gecx.how.s2.text">A voz usa o fluxo bidirecional do CES, com o microfone capturado pelo próprio SDK. O texto usa o caminho de chat da mesma sessão. Trocar de modo muda só a interface, sem recomeçar a conversa.</p>
+            <h3 data-i18n="gecx.how.s2.title">Um assistente, dois modos</h3>
+            <p data-i18n="gecx.how.s2.text">A voz usa o fluxo bidirecional do CES, com o microfone capturado pelo próprio SDK. O texto usa o caminho de chat do mesmo SDK. Cada chamada de voz começa uma sessão nova.</p>
           </li>
           <li class="reveal-item" style="--delay:.15s">
-            <h3 data-i18n="gecx.how.s3.title">Consulta à base de conhecimento</h3>
-            <p data-i18n="gecx.how.s3.text">As respostas vêm de um data store indexado com o material do helpdesk: acesso ao portal, identidade, conectividade e critérios de transbordo. Cada resposta se apoia nesse conteúdo em vez de inventar o procedimento.</p>
+            <h3 data-i18n="gecx.how.s3.title">Dez agentes, um só assistente</h3>
+            <p data-i18n="gecx.how.s3.text">Um agente recebe o pedido e o encaminha para o especialista: rede, posto de trabalho, Office, segurança de conta ou chamados. A troca acontece por dentro. Para quem fala, é sempre o mesmo assistente.</p>
           </li>
           <li class="reveal-item" style="--delay:.2s">
-            <h3 data-i18n="gecx.how.s4.title">Ferramentas e chamados</h3>
-            <p data-i18n="gecx.how.s4.text">O agente consulta a situação de um chamado e pede confirmação antes de abrir um novo. Depois de um erro nada é reenviado automaticamente, porque um pedido sem resposta visível pode já ter sido executado do outro lado.</p>
+            <h3 data-i18n="gecx.how.s4.title">Identificação, FAQs e chamados</h3>
+            <p data-i18n="gecx.how.s4.text">O agente confirma o número e o nome do colaborador antes de mostrar ou criar chamados, e pede confirmação antes de abrir um novo. As orientações saem das FAQs. Se o tema não estiver lá, ele diz que não tem a informação.</p>
           </li>
           <li class="reveal-item" style="--delay:.25s">
             <h3 data-i18n="gecx.how.s5.title">Quando chamar uma pessoa</h3>
-            <p data-i18n="gecx.how.s5.text">O agente encaminha quando o usuário pede uma pessoa, quando há risco de segurança, quando o problema é crítico ou quando duas tentativas de orientação não resolvem o caso.</p>
+            <p data-i18n="gecx.how.s5.text">O agente encaminha quando o colaborador pede uma pessoa, quando a mesma tarefa falha duas vezes ou quando a identidade não é confirmada.</p>
           </li>
           <li class="reveal-item" style="--delay:.3s">
-            <h3 data-i18n="gecx.how.s6.title">Idioma como instrução</h3>
-            <p data-i18n="gecx.how.s6.text">Português do Brasil, inglês dos EUA, espanhol da Espanha e italiano estão configurados no agente. A escolha do seletor vai como instrução da conversa, não como troca de modelo de voz nem como tradutor.</p>
+            <h3 data-i18n="gecx.how.s6.title">Idioma escolhido no início</h3>
+            <p data-i18n="gecx.how.s6.text">O assistente pergunta o idioma na primeira resposta: português de Portugal, inglês ou espanhol. O seletor desta página envia a mesma escolha como instrução da conversa. Ele não troca o modelo de voz nem funciona como tradutor.</p>
           </li>
         </ol>
       </div>
@@ -137,11 +138,11 @@ import '../styles/global.css';
           <span class="section-index">03</span>
           <h2 id="gecx-arch-title" data-i18n="gecx.arch.title">Arquitetura</h2>
         </div>
-        <p class="gcx-arch-lead reveal-item" data-i18n="gecx.arch.lead">O navegador nunca fala direto com a API. Ele pede um token ao broker, abre uma sessão no CES, e é dessa sessão que saem as consultas à base, as chamadas de ferramenta e a decisão de passar para uma pessoa.</p>
+        <p class="gcx-arch-lead reveal-item" data-i18n="gecx.arch.lead">O navegador pede um token ao broker e abre uma sessão no CES. Dentro dessa sessão, o agente de entrada escolhe o especialista, os especialistas chamam as ferramentas, e um deles cuida da passagem para uma pessoa.</p>
 
         <figure class="gcx-arch reveal-item" style="--delay:.1s">
           <svg viewBox="0 0 900 520" role="img" aria-labelledby="gecx-arch-svg-title">
-            <title id="gecx-arch-svg-title" data-i18n="gecx.arch.alt">Fluxo do navegador até o agente, e do agente até a base de conhecimento, as ferramentas de chamado e o transbordo humano.</title>
+            <title id="gecx-arch-svg-title" data-i18n="gecx.arch.alt">Fluxo do navegador até o assistente, e do assistente até as FAQs, as ferramentas de conta e chamado e o transbordo humano.</title>
 
             <defs>
               <marker id="gcxArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -160,7 +161,7 @@ import '../styles/global.css';
             <g class="gcx-arch-box">
               <rect x="320" y="28" width="260" height="76" rx="10"/>
               <text x="450" y="60" class="gcx-arch-name" data-i18n="gecx.arch.n1">Navegador</text>
-              <text x="450" y="82" class="gcx-arch-desc" data-i18n="gecx.arch.d1">voz e texto na mesma sessão</text>
+              <text x="450" y="82" class="gcx-arch-desc" data-i18n="gecx.arch.d1">voz ou texto</text>
 
               <rect x="320" y="148" width="260" height="76" rx="10"/>
               <text x="450" y="180" class="gcx-arch-name" data-i18n="gecx.arch.n2">Token broker</text>
@@ -170,17 +171,17 @@ import '../styles/global.css';
             <g class="gcx-arch-box gcx-arch-box-accent">
               <rect x="290" y="268" width="320" height="88" rx="10"/>
               <text x="450" y="302" class="gcx-arch-name" data-i18n="gecx.arch.n3">Gemini Enterprise CX</text>
-              <text x="450" y="326" class="gcx-arch-desc" data-i18n="gecx.arch.d3">uma sessão, dois modos</text>
+              <text x="450" y="326" class="gcx-arch-desc" data-i18n="gecx.arch.d3">um agente de entrada, nove especialistas</text>
             </g>
 
             <g class="gcx-arch-box">
               <rect x="20" y="418" width="260" height="76" rx="10"/>
-              <text x="150" y="450" class="gcx-arch-name" data-i18n="gecx.arch.n4">Base de conhecimento</text>
-              <text x="150" y="472" class="gcx-arch-desc" data-i18n="gecx.arch.d4">data store indexado</text>
+              <text x="150" y="450" class="gcx-arch-name" data-i18n="gecx.arch.n4">FAQs de IT</text>
+              <text x="150" y="472" class="gcx-arch-desc" data-i18n="gecx.arch.d4">orientação passo a passo</text>
 
               <rect x="320" y="418" width="260" height="76" rx="10"/>
               <text x="450" y="450" class="gcx-arch-name" data-i18n="gecx.arch.n5">Ferramentas</text>
-              <text x="450" y="472" class="gcx-arch-desc" data-i18n="gecx.arch.d5">consulta e abertura de chamado</text>
+              <text x="450" y="472" class="gcx-arch-desc" data-i18n="gecx.arch.d5">identidade, chamados e MFA</text>
 
               <rect x="620" y="418" width="260" height="76" rx="10"/>
               <text x="750" y="450" class="gcx-arch-name" data-i18n="gecx.arch.n6">Transbordo</text>
@@ -208,8 +209,8 @@ import '../styles/global.css';
             <span data-i18n="gecx.stack.i2">Instruções do agente, idiomas suportados, voz e regras de segurança.</span>
           </li>
           <li class="reveal-item" style="--delay:.15s">
-            <strong>Vertex AI Search</strong>
-            <span data-i18n="gecx.stack.i3">Data store que indexa a base de conhecimento consultada durante a conversa.</span>
+            <strong data-i18n="gecx.stack.n3">Ferramentas em Python</strong>
+            <span data-i18n="gecx.stack.i3">Dez funções dentro do próprio agente: identificação, chamados, FAQs, MFA e transbordo. Nesta demonstração elas simulam os sistemas da empresa.</span>
           </li>
           <li class="reveal-item" style="--delay:.2s">
             <strong>Widget chat-messenger</strong>
@@ -235,12 +236,13 @@ import '../styles/global.css';
           <h2 id="gecx-limits-title" data-i18n="gecx.limits.title">Limites e privacidade</h2>
         </div>
         <ul class="gcx-limits">
-          <li data-i18n="gecx.limits.i1">Os dados desta demonstração são fictícios. Não escreva senha, dado pessoal ou informação confidencial.</li>
+          <li data-i18n="gecx.limits.i1">Colaboradores, chamados e FAQs são fictícios. Um chamado aberto aqui existe só durante a conversa. Não escreva senha, dado pessoal ou informação confidencial.</li>
           <li data-i18n="gecx.limits.i2">Cada chamada de voz tem limite de quatro minutos, contado a partir da confirmação da ligação.</li>
-          <li data-i18n="gecx.limits.i3">O transbordo para atendimento humano é simulado. Não existe fila real nem número de telefone.</li>
-          <li data-i18n="gecx.limits.i4">O áudio é processado pelo Google e a conversa pode ser registrada conforme a configuração do projeto.</li>
+          <li data-i18n="gecx.limits.i3">O transbordo para um técnico, o SMS e a reposição do MFA são simulados. Não existe fila real nem número de telefone.</li>
+          <li data-i18n="gecx.limits.i4">O áudio é processado pelo Google. O registro da conversa pode ficar no projeto do Google Cloud por até um ano.</li>
           <li data-i18n="gecx.limits.i5">O registro de diagnóstico fica só na memória desta aba. Ele não guarda áudio, mensagens, nomes nem tokens.</li>
-          <li data-i18n="gecx.limits.i6">Português de Portugal não consta da lista oficial de vozes. Escolher português entrega a voz de português do Brasil.</li>
+          <li data-i18n="gecx.limits.i6">O assistente escreve em português de Portugal, mas pt-PT não consta da lista oficial de vozes. A voz em português é a padrão da plataforma.</li>
+          <li data-i18n="gecx.limits.i7">O histórico das últimas 20 conversas fica gravado só neste navegador. Quem usar este navegador consegue abri-lo. Você pode apagar tudo no botão Histórico.</li>
         </ul>
       </div>
     </section>
@@ -252,14 +254,14 @@ import '../styles/global.css';
           <span class="section-index">06</span>
           <h2 id="gecx-demo-title" data-i18n="gecx.demo.title">Demonstração</h2>
         </div>
-        <p class="gcx-demo-lead" data-i18n="gecx.demo.lead">Agora o agente. Escolha <strong>voz</strong> para falar com ele ou <strong>chat</strong> para escrever. É o mesmo agente e a mesma conversa nos dois casos.</p>
+        <p class="gcx-demo-lead" data-i18n="gecx.demo.lead">Agora o assistente. Escolha <strong>voz</strong> para falar com ele ou <strong>chat</strong> para escrever. É o mesmo assistente nos dois casos.</p>
 
-        <div id="demo" class="gcx-demo" data-mode="voice" aria-label="Assistente Helpdesk">
+        <div id="demo" class="gcx-demo" data-mode="voice" aria-label="Assistente Service Desk IT">
           <div class="gcx-settings-row">
             <label for="language" data-i18n="gecx.demo.language">Idioma da conversa</label>
             <select id="language" aria-describedby="language-hint">
               <option value="auto" data-i18n="gecx.demo.lang.auto">Automático</option>
-              <option value="pt-BR">Português (Brasil)</option>
+              <option value="pt-BR">Português</option>
               <option value="en-US">English (US)</option>
               <option value="es-ES">Español (España)</option>
             </select>
@@ -294,7 +296,7 @@ import '../styles/global.css';
             </div>
 
             <div id="sdk-host" class="gcx-sdk-host" aria-hidden="true" inert>
-              <chat-messenger id="voice" language-code="pt" disable-viewport-management url-allowlist="*"><chat-messenger-container chat-title="Assistente Helpdesk" no-titlebar enable-audio-input-only></chat-messenger-container></chat-messenger>
+              <chat-messenger id="voice" language-code="pt" disable-viewport-management url-allowlist="*"><chat-messenger-container chat-title="Assistente Service Desk IT" no-titlebar enable-audio-input-only></chat-messenger-container></chat-messenger>
             </div>
           </div>
 
@@ -304,7 +306,7 @@ import '../styles/global.css';
           </section>
 
           <div class="gcx-toolbar">
-            <div class="gcx-agent"><div class="gcx-avatar" aria-hidden="true"><span></span></div><div class="gcx-agent-name">Assistente Helpdesk<span class="gcx-agent-provider">Google · Gemini Enterprise CX</span></div></div>
+            <div class="gcx-agent"><div class="gcx-avatar" aria-hidden="true"><span></span></div><div class="gcx-agent-name">Service Desk IT<span class="gcx-agent-provider">Google · Gemini Enterprise CX</span></div></div>
             <div class="gcx-modes" role="tablist" aria-label="Modo de conversa">
               <button id="voice-tab" type="button" role="tab" aria-selected="true" aria-controls="voice-view" data-i18n="gecx.demo.tabVoice">Voz</button>
               <button id="chat-tab" type="button" role="tab" aria-selected="false" aria-controls="chat-view" tabindex="-1" data-i18n="gecx.demo.tabChat">Chat</button>
@@ -312,13 +314,14 @@ import '../styles/global.css';
             <div class="gcx-toolbar-actions">
               <button id="mute" class="gcx-mute-button" type="button" aria-label="Silenciar microfone" aria-pressed="false" title="Silenciar microfone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/><path id="mute-slash" d="m3 3 18 18" hidden/></svg></button>
               <button id="help-toggle" class="gcx-help-button" type="button" aria-expanded="false" aria-controls="help-panel" data-i18n="gecx.demo.help">Ajuda e idiomas</button>
+              <button id="history-toggle" class="gcx-mute-button" type="button" aria-expanded="false" aria-controls="history-panel" data-i18n="gecx.hist.button">Histórico</button>
             </div>
           </div>
         </div>
 
         <section id="help-panel" class="gcx-help-panel" aria-label="Sugestões para o teste" hidden>
-          <div><h3 data-i18n="gecx.help.h1">Comece uma conversa</h3><p data-i18n="gecx.help.p1">Clique no telefone e permita o acesso ao microfone. Experimente: “Olá, sou o Eduardo. Preciso de ajuda com o acesso à VPN.” Use fones para evitar eco.</p></div>
-          <div><h3 data-i18n="gecx.help.h2">Explore o assistente</h3><p data-i18n="gecx.help.p2">Você pode pedir ajuda, consultar um chamado ou mudar para Chat e escrever. A passagem para um atendente humano nesta demonstração é simulada.</p></div>
+          <div><h3 data-i18n="gecx.help.h1">Comece uma conversa</h3><p data-i18n="gecx.help.p1">Clique no telefone e permita o acesso ao microfone, ou mude para Chat. Experimente: “Português. Quero ver os meus tickets.” Quando ele pedir a identificação, use o número 10001 e o nome Ana. Use fones para evitar eco.</p></div>
+          <div><h3 data-i18n="gecx.help.h2">Explore o assistente</h3><p data-i18n="gecx.help.p2">Peça ajuda com a VPN, abra um chamado ou peça para repor o MFA. O código de verificação de teste é 123456. A passagem para um técnico é simulada.</p></div>
           <div><h3 data-i18n="gecx.help.h3">Microfone e ligação são coisas diferentes</h3><p data-i18n="gecx.help.p3">A esfera reage à captação local e ao áudio do assistente. Movimento não garante resposta do Google. O estado indica quando estamos aguardando. O mudo permite continuar ouvindo, sem enviar a sua voz, e não suspende o tempo da chamada.</p></div>
           <div><h3 data-i18n="gecx.help.h4">Se a conversa parar</h3><p data-i18n="gecx.help.p4">Cada chamada tem limite de quatro minutos, contado a partir da ligação. A mensagem de erro distingue inatividade, microfone, acesso e limites quando o Google fornece essa informação. “Voltar a ligar” começa uma nova conversa, sem repetir pedidos automaticamente nem abrir o microfone sem o seu clique.</p></div>
           <details class="gcx-wide">
@@ -331,6 +334,15 @@ import '../styles/global.css';
             </ul>
             <p class="gcx-sources"><span data-i18n="gecx.help.langChecked">Lista consultada em 11/09/2026.</span> <a href="https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/language" target="_blank" rel="noopener noreferrer">Idiomas oficiais</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/settings" target="_blank" rel="noopener noreferrer">Definições de idioma e voz</a></p>
           </details>
+        </section>
+
+        <section id="history-panel" class="gcx-history" aria-labelledby="history-title" hidden>
+          <div class="gcx-history-head">
+            <div><h3 id="history-title" data-i18n="gecx.hist.title">Últimas conversas</h3><p data-i18n="gecx.hist.text">Guardadas só neste navegador, para leitura. Voltar a uma conversa antiga não continua a sessão.</p></div>
+            <button id="history-clear" type="button" data-i18n="gecx.hist.clear">Apagar histórico</button>
+          </div>
+          <p id="history-status" role="status"></p>
+          <div id="history-list" class="gcx-history-list"></div>
         </section>
 
         <details class="gcx-diagnostics">
@@ -584,6 +596,21 @@ import '../styles/global.css';
     .gcx-help-panel li strong { color: var(--text-1); font-weight: 500; }
     .gcx-sources a { color: var(--accent); text-underline-offset: 4px; text-decoration: underline; }
 
+    /* ── Histórico ────────────────────────────────────────── */
+    .gcx-history { margin-top: 26px; padding: 26px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-surface); --d-line: var(--border); --d-muted: color-mix(in srgb, var(--text-1) 66%, transparent); }
+    .gcx-history-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 24px; }
+    .gcx-history h3 { font-family: var(--font-display); font-size: 0.93rem; font-weight: 500; margin-bottom: 6px; }
+    .gcx-history p { font-size: 0.86rem; line-height: 1.7; color: var(--d-muted); }
+    #history-status:empty { display: none; }
+    #history-status { margin-top: 14px; }
+    #history-clear { min-height: 40px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 0.83rem; color: var(--text-1); background: var(--bg); cursor: pointer; }
+    #history-clear:hover { border-color: var(--accent); }
+    .gcx-history-list details { border-top: 1px solid var(--border); }
+    .gcx-history-list details:first-child { margin-top: 18px; }
+    .gcx-history-list summary { padding: 14px 0; cursor: pointer; font-size: 0.88rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .gcx-history-list summary span { color: var(--d-muted); }
+    .gcx-history-log { display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto; padding: 4px 4px 20px; font-size: 0.88rem; scrollbar-width: thin; }
+
     .gcx-diagnostics { margin-top: 20px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; }
     .gcx-diagnostics p { margin: 10px 0 12px; color: color-mix(in srgb, var(--text-1) 66%, transparent); line-height: 1.65; font-size: 0.84rem; max-width: 80ch; }
     .gcx-diagnostics pre { max-height: 250px; margin-top: 12px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-surface); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 0.72rem; line-height: 1.6; }
@@ -677,6 +704,12 @@ import '../styles/global.css';
         copyOk: 'Diagnóstico copiado.',
         copyFail: 'Não foi possível copiar. Selecione o registro manualmente.',
         noEvents: 'Ainda sem eventos.',
+        histEmpty: 'Nenhuma conversa guardada ainda.',
+        histBlocked: 'Este navegador não permite guardar o histórico.',
+        histCleared: 'Histórico apagado.',
+        histConfirm: 'Apagar todas as conversas guardadas neste navegador?',
+        histVoice: 'Voz',
+        histChat: 'Chat',
       },
       en: {
         booting: 'Getting the assistant ready…',
@@ -726,6 +759,12 @@ import '../styles/global.css';
         copyOk: 'Diagnostics copied.',
         copyFail: 'Could not copy. Select the log manually.',
         noEvents: 'No events yet.',
+        histEmpty: 'No saved conversations yet.',
+        histBlocked: 'This browser does not allow saving the history.',
+        histCleared: 'History deleted.',
+        histConfirm: 'Delete all conversations saved in this browser?',
+        histVoice: 'Voice',
+        histChat: 'Chat',
       },
     };
     const uiLang = () => (document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pt');
@@ -746,7 +785,7 @@ import '../styles/global.css';
     let lastEnd={kind:'none',at:0}, pendingResponseAt=0, chatBusy=false, chatGeneration=0, chatResponseCount=0, chatTimer;
     let lastErrorDetail=null;
     const preferences={
-      'pt-BR':'Please conduct this conversation in Portuguese (Brazil).',
+      'pt-BR':'Please conduct this conversation in Portuguese.',
       'en-US':'Please conduct this conversation in English (United States).',
       'es-ES':'Please conduct this conversation in Spanish (Spain).',
     };
@@ -805,6 +844,42 @@ import '../styles/global.css';
       retry.hidden=info.action==='reload';retry.textContent=demo.dataset.mode==='chat'?t('retryChat'):t('retryVoice');
       error.hidden=false;controls();
     }
+
+    // Histórico: só neste navegador (localStorage), só leitura.
+    const historyToggle=document.getElementById('history-toggle'), historyPanel=document.getElementById('history-panel');
+    const historyList=document.getElementById('history-list'), historyStatus=document.getElementById('history-status'), historyClear=document.getElementById('history-clear');
+    let historyStore;
+    function chatHistory(){
+      if(!historyStore&&window.GecxHistory){let area=null;try{area=window.localStorage;}catch{/* Armazenamento bloqueado. */}historyStore=GecxHistory.create(area);}
+      return historyStore;
+    }
+    function remember(role,text,mode){chatHistory()?.add(role,text,mode);if(!historyPanel.hidden)renderHistory();}
+    function messageNode(role,text){
+      const item=document.createElement('div');item.className='gcx-chat-message';item.dataset.role=role;
+      const who=document.createElement('strong');who.textContent=role==='user'?t('you'):t('agent');
+      const body=document.createElement('span');body.textContent=text;item.append(who,body);return item;
+    }
+    function renderHistory(){
+      const store=chatHistory(), sessions=store?store.list():[];
+      const open=new Set([...historyList.querySelectorAll('details[open]')].map(node=>node.dataset.id));
+      historyStatus.textContent=!store?.available?t('histBlocked'):sessions.length?'':t('histEmpty');
+      historyClear.hidden=!sessions.length;
+      historyList.replaceChildren(...sessions.map(session=>{
+        const item=document.createElement('details'), title=document.createElement('summary'), meta=document.createElement('span'), log=document.createElement('div');
+        item.dataset.id=session.id;item.open=open.has(session.id);
+        const when=new Date(session.startedAt).toLocaleString(uiLang()==='en'?'en-GB':'pt-BR',{dateStyle:'short',timeStyle:'short'});
+        const first=session.messages.find(message=>message.role==='user')||session.messages[0];
+        meta.textContent=' · '+(session.mode==='voice'?t('histVoice'):t('histChat'))+' · '+first.text.slice(0,80);
+        title.append(when,meta);log.className='gcx-history-log';log.tabIndex=0;
+        log.append(...session.messages.map(message=>messageNode(message.role,message.text)));
+        item.append(title,log);return item;
+      }));
+    }
+    historyToggle.addEventListener('click',()=>{
+      historyPanel.hidden=!historyPanel.hidden;historyToggle.setAttribute('aria-expanded',String(!historyPanel.hidden));
+      if(!historyPanel.hidden){renderHistory();historyPanel.scrollIntoView({block:'nearest',behavior:'instant'});}
+    });
+    historyClear.addEventListener('click',()=>{if(!window.confirm(t('histConfirm')))return;chatHistory().clear();renderHistory();historyStatus.textContent=t('histCleared');historyToggle.focus({preventScroll:true});});
 
     // Original procedural texture, drawn once. Audio animates the containing orb.
     function drawOrb() {
@@ -900,7 +975,7 @@ import '../styles/global.css';
       });
     }
     async function prepareSession(){
-      await waitForToken(hasSession);hasSession=true;preferenceSent=false;record('session-ready');
+      await waitForToken(hasSession);hasSession=true;preferenceSent=false;chatHistory()?.begin();record('session-ready');
     }
     async function applyVoicePreference(){
       if(!active||!connected||!mediaStream||preferenceSent)return;
@@ -970,8 +1045,8 @@ import '../styles/global.css';
       applyVoicePreference();
     });
     function responseArrived(){pendingResponseAt=0;if(error.dataset.kind==='response-timeout')clearError();}
-    messenger.addEventListener('chat-messenger-bidi-transcript-updated',({detail})=>{if(active&&detail?.transcript){transcript.textContent=t('you')+': '+detail.transcript;pendingResponseAt=Date.now();}});
-    messenger.addEventListener('chat-messenger-bidi-utterance-updated',({detail})=>{if(active&&detail?.utterance){transcript.textContent=detail.utterance;responseArrived();}});
+    messenger.addEventListener('chat-messenger-bidi-transcript-updated',({detail})=>{if(active&&detail?.transcript){transcript.textContent=t('you')+': '+detail.transcript;remember('user',detail.transcript,'voice');pendingResponseAt=Date.now();}});
+    messenger.addEventListener('chat-messenger-bidi-utterance-updated',({detail})=>{if(active&&detail?.utterance){transcript.textContent=detail.utterance;remember('agent',detail.utterance,'voice');responseArrived();}});
     messenger.addEventListener('chat-messenger-audio-playback-payload',({detail})=>{
       if(!active||!detail?.audio?.length)return;
       const mean=detail.audio.reduce((sum,n)=>sum+n,0)/detail.audio.length;
@@ -990,9 +1065,7 @@ import '../styles/global.css';
     messenger.addEventListener('chat-messenger-error-v2',e=>showError(e.detail||{}));
     function addChatMessage(role,text){
       document.getElementById('chat-empty')?.remove();
-      const item=document.createElement('div');item.className='gcx-chat-message';item.dataset.role=role;
-      const who=document.createElement('strong');who.textContent=role==='user'?t('you'):t('agent');
-      const body=document.createElement('span');body.textContent=text;item.append(who,body);chatLog.append(item);chatLog.scrollTop=chatLog.scrollHeight;
+      const item=messageNode(role,text);remember(role,text,'chat');chatLog.append(item);chatLog.scrollTop=chatLog.scrollHeight;
     }
     messenger.addEventListener('chat-messenger-response-received',({detail})=>{
       if(!chatBusy||demo.dataset.mode!=='chat')return;
@@ -1052,6 +1125,7 @@ import '../styles/global.css';
       }
       retry.textContent=demo.dataset.mode==='chat'?t('retryChat'):t('retryVoice');
       document.getElementById('language-hint').textContent=language.value==='auto'?t('langHintAuto'):t('langHintSet');
+      if(!historyPanel.hidden)renderHistory();
       if(!journal)document.getElementById('diagnostic-output').textContent=t('noEvents');
       if(lastErrorDetail&&!error.hidden)presentError(lastErrorDetail);
     }).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
