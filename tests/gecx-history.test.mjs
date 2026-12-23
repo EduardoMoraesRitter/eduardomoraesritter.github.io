@@ -75,3 +75,10 @@ test('apagar limpa tudo; armazenamento bloqueado ou estragado não quebra', () =
   const blocked = create(null); blocked.add('user', 'x', 'chat');
   assert.equal(blocked.available, false); assert.equal(blocked.list().length, 0);
 });
+
+test('currentId aponta a conversa em andamento', () => {
+  const h = create(memory());
+  assert.equal(h.currentId, null);
+  h.add('user', 'x', 'chat'); assert.equal(h.currentId, h.list()[0].id);
+  h.begin(); assert.equal(h.currentId, null);
+});

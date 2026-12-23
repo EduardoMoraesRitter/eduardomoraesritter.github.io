@@ -46,16 +46,16 @@ import '../../styles/global.css';
   </script>
 
   <style is:global>
-    /* O assistente ocupa a tela. Ajuda e histórico abrem logo abaixo dele. */
+    /* O assistente ocupa a tela. O histórico fica ao lado e a ajuda abre logo abaixo. */
     .gcx-full { position: relative; z-index: 1; }
-    .gcx-full .gcx-demo { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+    .gcx-full .gcx-shell { height: 100vh; height: 100dvh; min-height: 560px; border: 0; border-radius: 0; }
+    .gcx-full .gcx-demo { display: flex; flex-direction: column; min-height: 0; height: 100%; padding-bottom: env(safe-area-inset-bottom); }
     .gcx-full .gcx-demo > * { flex: none; }
     .gcx-full .gcx-demo > .gcx-workspace { flex: 1 1 0; height: auto; min-height: 0; }
     .gcx-full .gcx-gate { width: min(100% - 32px, 460px); margin: 16px auto 0; }
     .gcx-full .gcx-orb-wrap { width: clamp(130px, min(46vw, 38vh), 360px); }
     .gcx-full .gcx-chat-view { width: min(100%, 900px); margin-inline: auto; padding-bottom: 16px; }
-    .gcx-full .gcx-help-panel,
-    .gcx-full .gcx-history { width: min(100% - 32px, 1100px); margin: 26px auto; }
+    .gcx-full .gcx-help-panel { width: min(100% - 32px, 1100px); margin: 26px auto; }
     .gcx-full .gcx-diagnostics,
     .gcx-full .gcx-demo-footnote { display: none; }
     /* Tela baixa: o campo da senha já diz o que fazer, então o texto de estado sai. */

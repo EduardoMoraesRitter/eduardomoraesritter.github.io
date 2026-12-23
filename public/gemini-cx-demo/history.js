@@ -53,7 +53,7 @@
     }
 
     return {
-      available, list, add,
+      available, list, add, get currentId() { return current?.id ?? null; },
       begin() { current = null; },
       clear() { current = null; try { storage.removeItem(KEY); } catch { /* Bloqueado. */ } },
     };
