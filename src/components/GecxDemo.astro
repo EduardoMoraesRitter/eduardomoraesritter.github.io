@@ -6,6 +6,7 @@
 
 <script is:inline defer src="/gemini-cx-demo/diagnostics.js"></script>
 <script is:inline defer src="/gemini-cx-demo/session-auth.js"></script>
+<script is:inline defer src="/gemini-cx-demo/ringback.js"></script>
 <script is:inline defer src="/gemini-cx-demo/history.js"></script>
 <script is:inline defer src="https://www.gstatic.com/chat-messenger/sdk/prod/latest/chat-messenger.js"></script>
 <link rel="stylesheet" href="https://www.gstatic.com/chat-messenger/sdk/prod/latest/themes/chat-messenger-default.css" />
@@ -532,7 +533,7 @@
     let lastEnd={kind:'none',at:0}, pendingResponseAt=0, chatBusy=false, chatGeneration=0, chatResponseCount=0, chatTimer;
     let lastErrorDetail=null;
     const preferences={
-      'pt-BR':'Please conduct this conversation in Portuguese.',
+      'pt-BR':'Please conduct this conversation in European Portuguese (Portugal).',
       'en-US':'Please conduct this conversation in English (United States).',
       'es-ES':'Please conduct this conversation in Spanish (Spain).',
     };
@@ -760,7 +761,7 @@
     }
     function finish(message=t('ended'),kind='user') {
       if(!active)return;
-      lastEnd={kind,at:Date.now()};active=false;connected=false;phase='idle';generation+=1;
+      ringback?.stop();lastEnd={kind,at:Date.now()};active=false;connected=false;phase='idle';generation+=1;
       clearInterval(tick);clearTimeout(limit);clearTimeout(connectTimer);tick=undefined;pendingResponseAt=0;stopMeter();
       record('call-ended',{kind});
       try{messenger.presenter?.terminateBidiClient?.();}catch{/* Always release our microphone tracks. */}
@@ -807,6 +808,7 @@
     window.addEventListener('chat-messenger-access-token-resolved',()=>record('authorization-ready'));
     window.addEventListener('chat-messenger-loaded',()=>{sdkLoaded=true;initialize();},{once:true});
     setTimeout(()=>{if(!sdkLoaded){status.textContent=t('sdkFailed');transcript.textContent=t('sdkFailedHint');if(window.GecxDiagnostics)presentError({kind:'sdk-load'});}},20000);
+    let ringback;
     async function startCall(){
       if(active||!ready||pendingStart||chatBusy)return;
       clearError();closeSession();
@@ -815,7 +817,7 @@
       pendingStart=true;phase='preparing';lastEnd={kind:'none',at:0};
       active=true;muted=false;start.hidden=true;stop.hidden=false;stop.focus({preventScroll:true});
       orb.dataset.active='true';const attempt=++generation;
-      controls();record('call-start');status.textContent=t('preparingCall');transcript.textContent=t('micPrompt');timer.textContent='';
+      controls();record('call-start');(ringback||=window.GecxRingback?.create())?.start();status.textContent=t('preparingCall');transcript.textContent=t('micPrompt');timer.textContent='';
       connectTimer=setTimeout(()=>{if(active&&attempt===generation)showError({kind:'connect-timeout'});},45000);
       try{
         await prepareSession();
@@ -844,7 +846,7 @@
     });
     messenger.addEventListener('chat-messenger-connect-bidi',()=>{
       if(!active||phase==='preparing')return;
-      connected=true;phase='connected';clearTimeout(connectTimer);record('connected');status.textContent=t('listening');transcript.textContent=t('micActive');
+      connected=true;phase='connected';clearTimeout(connectTimer);ringback?.answer();record('connected');status.textContent=t('listening');transcript.textContent=t('micActive');
       if(!tick){
         startedAt=Date.now();timer.textContent='0:00';
         limit=setTimeout(()=>finish(t('limitReached'),'limit'),240000);
@@ -862,7 +864,7 @@
     messenger.addEventListener('chat-messenger-audio-playback-payload',({detail})=>{
       if(!active||!detail?.audio?.length)return;
       const mean=detail.audio.reduce((sum,n)=>sum+n,0)/detail.audio.length;
-      outputLevel=Math.min(1,Math.sqrt(mean/100)*1.8);if(mean>1.5){outputAt=performance.now();responseArrived();}
+      outputLevel=Math.min(1,Math.sqrt(mean/100)*1.8);if(mean>1.5){ringback?.stop();outputAt=performance.now();responseArrived();}
     });
     messenger.addEventListener('chat-messenger-disconnect-bidi',()=>{
       record('disconnected');if(!active||phase==='preparing')return;
