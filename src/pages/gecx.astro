@@ -753,7 +753,7 @@ import '../styles/global.css';
     // Senha da demonstração: o nome do deployment fica cifrado (AES-GCM, chave
     // PBKDF2 da senha). Sem a senha a página não tem para onde ligar.
     // Gerado por scripts/gecx-senha.mjs; não editar à mão.
-    const GATE={iter:210000,salt:'gQoG63bD3mA10j6bMyCxtg==',iv:'BW3DDxOc2rrWFa1I',data:'RehRBLP0ohhxeXxEq1pFswlOgidFn5TP9ZiarWl3wbpZofEQZwl2qLcRD51c/lissl1Q6tGmNXpv6m+ISE2Uk4YwZdyPKa0wFHGYD0uAl1D4MLMXj3ynjjTNHvUW/dHzF4sztbvoKl9NhA3cdq+HcLRj5B2dvZiM09P+V41Rgu0mEGLJpV6PhyPQL2bL'};
+    const GATE={iter:210000,salt:'ms1RmJkWmNyUbRVC2ciysw==',iv:'8DX9h1GLaFkTuqZD',data:'72P0XUjhqejSyMXl3d2a8UQYyOaYnpe369B3AD1HepRUVwgINm2fyvL08UAj4ElDEBQeLNgR8IP/ztItzpNat15TZO9ccu1BZA+LZ1mI7hmrLZgFQZBE3LaobaOVqXOcN5mi9UCEGVomaoqARt/vw23oBJQsqveW9HQmkO9aSDmq7IP9Ucku8mZrycDl'};
     const gate=document.getElementById('gate'), gateInput=document.getElementById('gate-input'), gateSend=document.getElementById('gate-send'), gateStatus=document.getElementById('gate-status');
     let deploymentName=null, sdkLoaded=false;
     const fromB64=text=>Uint8Array.from(atob(text),char=>char.charCodeAt(0));
