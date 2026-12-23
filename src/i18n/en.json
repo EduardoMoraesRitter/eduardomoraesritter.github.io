@@ -330,7 +330,6 @@
   "gecx.hist.title": "Conversations",
   "gecx.hist.text": "Saved in this browser only.",
   "gecx.hist.clear": "Delete history",
-  "gecx.hist.new": "New conversation",
   "gecx.hist.back": "Back",
   "gecx.hist.readonly": "Saved conversation, read only.",
   "gecx.diag.summary": "Diagnostics for this test",
