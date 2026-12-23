@@ -25,6 +25,7 @@ import {sendProgress,fileSummary} from './send-progress.mjs?v=20261118-4';
 import {PauseState} from './pause-state.mjs?v=20261009-1';
 
 import {readSession,writeSession} from './session-store.mjs?v=20261221-2';
+import {isRetired,loadConfig,storeConfig} from './site-config.mjs?v=20261223-1';
 
 import {diagnoseTransfer} from './diagnostics.mjs?v=20260909-3';
 
@@ -923,7 +924,7 @@ setInterval(()=>{if(receiver&&receiveClock.startedAt&&!receiveClock.completedAt)
 
 const connection=new ReturnChannel(onControl,onConnectionState,(...args)=>window.supabase.createClient(...args));
 
-let config={url:'',key:''},connecting=false,feedbackBusy=false;
+let config={url:'',key:''},siteConfig=null,connecting=false,feedbackBusy=false;
 
 let lastReadySent=0,lastFeedbackAt=0;
 
@@ -1173,7 +1174,7 @@ async function connect(create){
 
     $('connectionStatus').textContent='Conectando…';await connection.connect(config.url,config.key,code);
 
-    try{localStorage.setItem('farol4-config',JSON.stringify(config));}catch{}
+    try{storeConfig(localStorage,config,siteConfig);}catch{}
 
     $('copyPair').disabled=false;$('disconnect').disabled=false;
 
@@ -1219,9 +1220,11 @@ async function initialize(){
 
   else if(matchMedia('(max-width: 720px), (pointer: coarse)').matches||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))setMode('receive');
 
-  try{config=JSON.parse(localStorage.getItem('farol4-config')||'null')||config;}catch{}
+  // The site config wins over a saved copy of a retired project; only a custom project stays saved.
+  for(const cache of ['no-cache','force-cache'])if(!siteConfig)try{const res=await fetch('./config.json',{cache,signal:AbortSignal.timeout(10000)});if(res.ok)siteConfig=await res.json();}catch{}
+  let savedConfig=null;try{savedConfig=loadConfig(localStorage,siteConfig);}catch{}
+  config=savedConfig||siteConfig||config;
 
-  if(!config.url){try{const res=await fetch('./config.json');if(res.ok)config=await res.json();}catch{}}
 
   const fragment=new URLSearchParams(location.hash.slice(1));
 
@@ -1231,7 +1234,7 @@ async function initialize(){
 
   if(fragment.has('code')){
 
-    config={url:fragment.get('url')||config.url,key:fragment.get('key')||config.key};$('pairCode').value=fragment.get('code');
+    const invited=fragment.get('url');if(invited&&!isRetired(invited))config={url:invited,key:fragment.get('key')||config.key};$('pairCode').value=fragment.get('code');
 
     setMode(fragment.get('mode')==='send'?'send':'receive');history.replaceState(null,'',location.pathname+location.search);
 
