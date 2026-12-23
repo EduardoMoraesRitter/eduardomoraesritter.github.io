@@ -326,6 +326,9 @@
 
   "gecx.stack.n3": "Python tools",
   "gecx.limits.i7": "The history of the last 20 conversations is saved in this browser only. Anyone using this browser can open it. You can delete everything from the panel next to the assistant.",
+  "gecx.live.button": "Transcript",
+  "gecx.live.close": "Close",
+  "gecx.live.empty": "What you and the assistant say appears here.",
   "gecx.hist.button": "History",
   "gecx.hist.title": "Conversations",
   "gecx.hist.text": "Saved in this browser only.",

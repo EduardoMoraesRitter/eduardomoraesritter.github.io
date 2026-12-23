@@ -326,6 +326,9 @@
 
   "gecx.stack.n3": "Ferramentas em Python",
   "gecx.limits.i7": "O histórico das últimas 20 conversas fica gravado só neste navegador. Quem usar este navegador consegue abri-lo. Você pode apagar tudo no painel ao lado do assistente.",
+  "gecx.live.button": "Transcrição",
+  "gecx.live.close": "Fechar",
+  "gecx.live.empty": "O que você e o assistente falarem aparece aqui.",
   "gecx.hist.button": "Histórico",
   "gecx.hist.title": "Conversas",
   "gecx.hist.text": "Guardadas só neste navegador.",

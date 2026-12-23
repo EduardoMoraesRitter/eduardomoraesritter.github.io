@@ -82,3 +82,13 @@ test('currentId aponta a conversa em andamento', () => {
   h.add('user', 'x', 'chat'); assert.equal(h.currentId, h.list()[0].id);
   h.begin(); assert.equal(h.currentId, null);
 });
+
+test('messages traz a conversa atual, mesmo sem armazenamento', () => {
+  for (const storage of [memory(), null]) {
+    const h = create(storage);
+    assert.equal(h.messages.length, 0);
+    h.add('user', 'quero ver', 'voice'); h.add('user', 'quero ver os tickets', 'voice'); h.add('agent', 'Qual é o seu número?', 'voice');
+    assert.deepEqual(texts(h), ['user:quero ver os tickets', 'agent:Qual é o seu número?']);
+    h.begin(); assert.equal(h.messages.length, 0);
+  }
+});

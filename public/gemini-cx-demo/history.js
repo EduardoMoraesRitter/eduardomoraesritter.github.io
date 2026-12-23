@@ -36,7 +36,7 @@
 
     function add(role, text, mode) {
       const clean = String(text || '').trim();
-      if (!available || !clean) return;
+      if (!clean) return;
       const at = now();
       current ??= { id: at + '-' + Math.random().toString(36).slice(2, 8), startedAt: at, mode, messages: [] };
       const messages = current.messages, last = messages[messages.length - 1];
@@ -49,11 +49,13 @@
       if (target) { target.text = clean; target.at = at; }
       else messages.push({ role, text: clean, at, ...(mode === 'voice' ? { voice: true } : {}) });
       if (messages.length > MAX_MESSAGES) messages.splice(0, messages.length - MAX_MESSAGES);
-      save();
+      // Sem armazenamento, a conversa atual vale só até fechar a página.
+      if (available) save();
     }
 
     return {
       available, list, add, get currentId() { return current?.id ?? null; },
+      get messages() { return current ? current.messages : []; },
       begin() { current = null; },
       clear() { current = null; try { storage.removeItem(KEY); } catch { /* Bloqueado. */ } },
     };

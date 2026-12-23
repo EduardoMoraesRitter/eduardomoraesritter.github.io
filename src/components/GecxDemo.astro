@@ -59,6 +59,12 @@
       <div id="meter-agent" class="gcx-meter"><span id="meter-agent-label">Assistente</span><span class="gcx-meter-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
     </div>
 
+    <section id="live-panel" class="gcx-live" aria-labelledby="live-title" hidden>
+      <div class="gcx-live-head"><h3 id="live-title" data-i18n="gecx.live.button">Transcrição</h3><button id="live-close" type="button" data-i18n="gecx.live.close">Fechar</button></div>
+      <p id="live-empty" data-i18n="gecx.live.empty">O que você e o assistente falarem aparece aqui.</p>
+      <div id="live-log" class="gcx-chat-log" tabindex="0" aria-labelledby="live-title"></div>
+    </section>
+
     <div id="chat-view" class="gcx-chat-view" role="tabpanel" aria-labelledby="chat-tab" hidden>
       <div id="chat-log" class="gcx-chat-log" role="log" aria-label="Mensagens da conversa" aria-live="polite"><p id="chat-empty" class="gcx-chat-empty" data-i18n="gecx.demo.chatEmpty">Escreva para o mesmo assistente.<br />Use apenas dados fictícios neste teste.</p></div>
       <p id="chat-status" role="status"></p>
@@ -88,6 +94,7 @@
     </div>
     <div class="gcx-toolbar-actions">
       <button id="mute" class="gcx-mute-button" type="button" aria-label="Silenciar microfone" aria-pressed="false" title="Silenciar microfone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/><path id="mute-slash" d="m3 3 18 18" hidden/></svg></button>
+      <button id="live-toggle" class="gcx-mute-button" type="button" aria-expanded="false" aria-controls="live-panel" data-i18n="gecx.live.button">Transcrição</button>
       <button id="help-toggle" class="gcx-help-button" type="button" aria-expanded="false" aria-controls="help-panel" data-i18n="gecx.demo.help">Ajuda e idiomas</button>
       <button id="history-toggle" class="gcx-mute-button" type="button" aria-expanded="false" aria-controls="history-panel" data-i18n="gecx.hist.button">Histórico</button>
     </div>
@@ -310,11 +317,35 @@
   .gcx-history-view-head strong { font-weight: 500; overflow-wrap: anywhere; }
   .gcx-history-view-head p { margin-top: 2px; font-size: 0.78rem; color: var(--d-muted); }
   .gcx-demo #history-back { flex: none; min-height: 40px; padding: 8px 16px; border: 1px solid var(--d-line); border-radius: 10px; background: var(--bg); }
+
+  /* ── Transcrição ao vivo, à direita da chamada ────────── */
+  .gcx-live { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; padding: 16px; border-left: 1px solid var(--d-line); background: var(--bg); }
+  .gcx-live-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .gcx-live-head h3 { font-size: 0.9rem; font-weight: 500; }
+  .gcx-demo #live-close { min-height: 40px; padding: 8px 12px; border-radius: 10px; font-size: 0.83rem; }
+  .gcx-demo #live-close:hover { background: var(--bg-surface); }
+  #live-empty { font-size: 0.83rem; line-height: 1.6; color: var(--d-muted); }
+  .gcx-live .gcx-chat-log { padding: 0 4px 8px 0; font-size: 0.86rem; }
+  .gcx-live .gcx-chat-message strong { position: static; display: block; width: auto; height: auto; clip: auto; font-size: 0.74rem; font-weight: 500; color: var(--d-muted); }
+  .gcx-demo[data-mode="chat"] :is(#live-panel, #live-toggle) { display: none; }
+  .gcx-demo[data-mode="voice"] .gcx-workspace:has(> .gcx-live:not([hidden])) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(280px, 32%, 360px); }
+  .gcx-demo[data-mode="voice"] .gcx-workspace:has(> .gcx-live:not([hidden])) > .gcx-meters { right: calc(clamp(280px, 32%, 360px) + 24px); }
+
   .gcx-history-shade { display: none; }
   /* Tela estreita: o painel vira gaveta por cima do assistente. */
   @media (max-width: 899px) {
     .gcx-shell:has(> .gcx-history:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
     .gcx-history { position: absolute; z-index: 4; inset: 0 auto 0 0; width: min(300px, 84%); }
+    /* A transcrição fica em cima; o botão de desligar continua à mostra embaixo. */
+    .gcx-demo[data-mode="voice"] .gcx-workspace:has(> .gcx-live:not([hidden])) { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+    .gcx-demo[data-mode="voice"] .gcx-workspace:has(> .gcx-live:not([hidden])) > .gcx-meters { right: 24px; }
+    .gcx-live { grid-row: 1; border-left: 0; border-bottom: 1px solid var(--d-line); }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) > .gcx-voice-view { grid-row: 2; height: auto; gap: 8px; padding-top: 10px; }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) .gcx-orb-wrap { width: 74px; height: 74px; margin: 0; }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) :is(.gcx-orb, .gcx-transcript) { display: none; }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) .gcx-orb-wrap::before, .gcx-workspace:has(> .gcx-live:not([hidden])) .gcx-orb-wrap::after { content: none; }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) .gcx-call-switch { bottom: 0; }
+    .gcx-workspace:has(> .gcx-live:not([hidden])) .gcx-conversation { min-height: 0; }
     .gcx-history-shade { display: block; position: absolute; z-index: 3; inset: 0; background: rgb(0 0 0 / .55); }
   }
 
@@ -339,7 +370,8 @@
     .gcx-voice-view { padding: 24px 16px 12px; }
     .gcx-chat-view { padding: 18px 16px 14px; }
     .gcx-toolbar { grid-template-columns: 1fr; justify-items: center; padding: 18px 16px; gap: 16px; }
-    .gcx-toolbar-actions { grid-column: auto; flex-wrap: wrap; }
+    .gcx-toolbar-actions { grid-column: auto; flex-wrap: wrap; gap: 2px; }
+    .gcx-demo .gcx-toolbar-actions button { padding-inline: 8px; font-size: 0.8rem; white-space: nowrap; }
     .gcx-agent { justify-content: center; }
     #error { margin: 0 16px 14px; }
     .gcx-help-panel { padding: 22px 18px; }
@@ -556,12 +588,29 @@
       if(!historyStore&&window.GecxHistory){let area=null;try{area=window.localStorage;}catch{/* Armazenamento bloqueado. */}historyStore=GecxHistory.create(area);}
       return historyStore;
     }
-    function remember(role,text,mode){chatHistory()?.add(role,text,mode);if(!historyPanel.hidden)renderHistory();}
+    function remember(role,text,mode){chatHistory()?.add(role,text,mode);if(!historyPanel.hidden)renderHistory();renderLive();}
     function messageNode(role,text){
       const item=document.createElement('div');item.className='gcx-chat-message';item.dataset.role=role;
       const who=document.createElement('strong');who.textContent=role==='user'?t('you'):t('agent');
       const body=document.createElement('span');body.textContent=text;item.append(who,body);return item;
     }
+    // Transcrição ao vivo: as falas dos dois lados, enquanto a chamada acontece.
+    const livePanel=document.getElementById('live-panel'), liveLog=document.getElementById('live-log'), liveToggle=document.getElementById('live-toggle');
+    function renderLive(){
+      if(livePanel.hidden)return;
+      const messages=(chatHistory()?.messages||[]).filter(message=>message.voice);
+      const atEnd=liveLog.scrollHeight-liveLog.scrollTop-liveLog.clientHeight<48;
+      document.getElementById('live-empty').hidden=messages.length>0;
+      liveLog.replaceChildren(...messages.map(message=>messageNode(message.role,message.text)));
+      // Quem subiu para reler não é puxado de volta para o fim.
+      if(atEnd)liveLog.scrollTop=liveLog.scrollHeight;
+    }
+    function showLive(open){
+      livePanel.hidden=!open;liveToggle.setAttribute('aria-expanded',String(open));
+      if(open){closeSession();renderLive();liveLog.scrollTop=liveLog.scrollHeight;}
+    }
+    liveToggle.addEventListener('click',()=>showLive(livePanel.hidden));
+    document.getElementById('live-close').addEventListener('click',()=>{showLive(false);liveToggle.focus({preventScroll:true});});
     // Painel ao lado: lista à esquerda, conversa escolhida na área principal.
     const historyShade=document.getElementById('history-shade'), historyView=document.getElementById('history-view');
     const wide=window.matchMedia('(min-width: 900px)');
@@ -607,7 +656,7 @@
       if(event.key!=='Escape')return;
       if(!historyPanel.hidden&&!wide.matches){showHistory(false);historyToggle.focus({preventScroll:true});}else closeSession();
     });
-    historyClear.addEventListener('click',()=>{if(!window.confirm(t('histConfirm')))return;chatHistory().clear();closeSession();renderHistory();historyToggle.focus({preventScroll:true});});
+    historyClear.addEventListener('click',()=>{if(!window.confirm(t('histConfirm')))return;chatHistory().clear();closeSession();renderHistory();renderLive();historyToggle.focus({preventScroll:true});});
     wide.addEventListener('change',()=>showHistory(wide.matches));
     // O módulo do histórico carrega com defer, antes deste evento.
     document.addEventListener('DOMContentLoaded',()=>showHistory(wide.matches));
@@ -715,7 +764,7 @@
       });
     }
     async function prepareSession(){
-      await waitForToken(hasSession);hasSession=true;preferenceSent=false;chatHistory()?.begin();record('session-ready');
+      await waitForToken(hasSession);hasSession=true;preferenceSent=false;chatHistory()?.begin();renderLive();record('session-ready');
     }
     async function applyVoicePreference(){
       if(!active||!connected||!mediaStream||preferenceSent)return;
@@ -872,6 +921,7 @@
       retry.textContent=demo.dataset.mode==='chat'?t('retryChat'):t('retryVoice');
       document.getElementById('language-hint').textContent=language.value==='auto'?t('langHintAuto'):t('langHintSet');
       if(!historyPanel.hidden)renderHistory();
+      renderLive();
       if(!journal)document.getElementById('diagnostic-output').textContent=t('noEvents');
       if(lastErrorDetail&&!error.hidden)presentError(lastErrorDetail);
     }).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
