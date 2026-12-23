@@ -1,12 +1,12 @@
 // Cifra o nome do deployment do GECX com a senha da demonstração e grava o
-// resultado em src/pages/gecx.astro. A senha e o deployment ficam só em
+// resultado em src/components/GecxDemo.astro. A senha e o deployment ficam só em
 // .env.local (fora do git). Uso:
 //   node scripts/gecx-senha.mjs            -> usa GECX_SENHA do .env.local (gera uma se faltar)
 //   node scripts/gecx-senha.mjs "nova"     -> troca a senha
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 
-const ENV = '.env.local', PAGE = 'src/pages/gecx.astro', ITER = 210000;
+const ENV = '.env.local', PAGE = 'src/components/GecxDemo.astro', ITER = 210000;
 const env = existsSync(ENV) ? readFileSync(ENV, 'utf8') : '';
 const get = key => env.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1].trim();
 const b64 = bytes => Buffer.from(bytes).toString('base64');
@@ -31,8 +31,8 @@ const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextE
 
 const line = `    const GATE={iter:${ITER},salt:'${b64(salt)}',iv:'${b64(iv)}',data:'${b64(new Uint8Array(data))}'};`;
 const page = readFileSync(PAGE, 'utf8');
-if (!/^ {4}const GATE=\{.*\};$/m.test(page)) { console.error('Linha "const GATE={...};" não encontrada em ' + PAGE); process.exit(1); }
-writeFileSync(PAGE, page.replace(/^ {4}const GATE=\{.*\};$/m, line));
+if (!/^ *const GATE=\{.*\};$/m.test(page)) { console.error('Linha "const GATE={...};" não encontrada em ' + PAGE); process.exit(1); }
+writeFileSync(PAGE, page.replace(/^ *const GATE=\{.*\};$/m, line));
 
 const rest = env.split(/\r?\n/).filter(l => l && !l.startsWith('GECX_SENHA='));
 writeFileSync(ENV, [...rest, `GECX_SENHA=${senha}`].join('\n') + '\n');

@@ -1,0 +1,68 @@
+---
+// src/pages/gecx/demo.astro
+// Só o assistente, em tela cheia. A explicação do projeto fica em /gecx/.
+import GecxDemo from '../../components/GecxDemo.astro';
+
+import '../../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html
+  lang="pt-BR"
+  data-theme="dark"
+  data-lang="pt"
+  data-title-pt="Service Desk IT — Demonstração"
+  data-title-en="IT Service Desk — Demo"
+>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Service Desk IT — Demonstração</title>
+  <meta name="description" content="Demonstração do Service Desk de IT por voz ou chat, em tela cheia." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Aplica tema antes de renderizar (evita flash) -->
+  <script is:inline>
+    (function () {
+      var s = localStorage.getItem('theme');
+      var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Display:wght@400;500&family=Google+Sans:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <main class="gcx-full">
+    <GecxDemo />
+  </main>
+
+  <script>
+    import '../../scripts/main.js';
+  </script>
+
+  <style is:global>
+    /* O assistente ocupa a tela. Ajuda e histórico abrem logo abaixo dele. */
+    .gcx-full { position: relative; z-index: 1; }
+    .gcx-full .gcx-demo { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+    .gcx-full .gcx-demo > * { flex: none; }
+    .gcx-full .gcx-demo > .gcx-workspace { flex: 1 1 0; height: auto; min-height: 0; }
+    .gcx-full .gcx-gate { width: min(100% - 32px, 460px); margin: 16px auto 0; }
+    .gcx-full .gcx-orb-wrap { width: clamp(130px, min(46vw, 38vh), 360px); }
+    .gcx-full .gcx-chat-view { width: min(100%, 900px); margin-inline: auto; padding-bottom: 16px; }
+    .gcx-full .gcx-help-panel,
+    .gcx-full .gcx-history { width: min(100% - 32px, 1100px); margin: 26px auto; }
+    .gcx-full .gcx-diagnostics,
+    .gcx-full .gcx-demo-footnote { display: none; }
+    /* Tela baixa: o campo da senha já diz o que fazer, então o texto de estado sai. */
+    @media (max-width: 759px) and (max-height: 720px) {
+      .gcx-full .gcx-gate:not([hidden]) ~ .gcx-workspace .gcx-conversation { display: none; }
+    }
+  </style>
+
+</body>
+</html>
