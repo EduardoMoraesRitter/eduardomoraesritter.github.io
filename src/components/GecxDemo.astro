@@ -103,7 +103,7 @@
 </div>
 
 <section id="help-panel" class="gcx-help-panel" aria-label="Sugestões para o teste" hidden>
-  <div><h3 data-i18n="gecx.help.h1">Comece uma conversa</h3><p data-i18n="gecx.help.p1">Clique no telefone e permita o acesso ao microfone, ou mude para Chat. Experimente: “Português. Quero ver os meus tickets.” Quando ele pedir a identificação, use o número 10001 e o nome Ana. Use fones para evitar eco.</p></div>
+  <div><h3 data-i18n="gecx.help.h1">Comece uma conversa</h3><p data-i18n="gecx.help.p1">Clique no telefone e permita o acesso ao microfone, ou mude para Chat. Experimente: “Quero ver os meus tickets.” Quando ele pedir a identificação, use o número 10001 e o nome Ana. Use fones para evitar eco.</p></div>
   <div><h3 data-i18n="gecx.help.h2">Explore o assistente</h3><p data-i18n="gecx.help.p2">Peça ajuda com a VPN, abra um chamado ou peça para repor o MFA. O código de verificação de teste é 123456. A passagem para um técnico é simulada.</p></div>
   <div><h3 data-i18n="gecx.help.h3">Microfone e ligação são coisas diferentes</h3><p data-i18n="gecx.help.p3">A esfera reage à captação local e ao áudio do assistente. Movimento não garante resposta do Google. O estado indica quando estamos aguardando. O mudo permite continuar ouvindo, sem enviar a sua voz, e não suspende o tempo da chamada.</p></div>
   <div><h3 data-i18n="gecx.help.h4">Se a conversa parar</h3><p data-i18n="gecx.help.p4">Cada chamada tem limite de quatro minutos, contado a partir da ligação. A mensagem de erro distingue inatividade, microfone, acesso e limites quando o Google fornece essa informação. “Voltar a ligar” começa uma nova conversa, sem repetir pedidos automaticamente nem abrir o microfone sem o seu clique.</p></div>
@@ -364,15 +364,28 @@
     .gcx-toolbar-actions { grid-column: auto; justify-content: flex-end; }
     .gcx-help-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; padding: 30px 32px; }
   }
+  /* Celular: histórico, idioma e ajuda em cima; mudo ao lado do desligar; o resto numa linha só embaixo. */
+  @media (max-width: 759px) {
+    .gcx-settings-row { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding: 12px 16px 0; }
+    .gcx-settings-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    #language-hint { display: none; }
+    #language { min-width: 0; min-height: 44px; }
+    .gcx-demo .gcx-settings-row button { flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--d-line); border-radius: 50%; background: none; color: var(--text-1); font-size: 0; }
+    .gcx-settings-row button::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+    .gcx-settings-row #history-toggle { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h10'/%3E%3C/svg%3E"); }
+    .gcx-settings-row #help-toggle { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18v.01'/%3E%3C/svg%3E"); }
+    .gcx-demo .gcx-call-switch #mute { position: absolute; left: calc(100% + 10px); top: 50%; width: 52px; height: 52px; min-height: 0; margin-top: -26px; padding: 0; border-radius: 50%; background: var(--d-raised); }
+    .gcx-demo .gcx-call-switch #mute[aria-pressed="true"] { color: var(--d-solid-ink); background: var(--d-solid); }
+    .gcx-call-switch #mute svg { width: 22px; height: 22px; }
+    .gcx-agent { display: none; }
+    .gcx-toolbar { grid-template-columns: auto; justify-content: center; grid-auto-flow: column; padding: 12px 16px; gap: 12px; }
+    .gcx-toolbar-actions { grid-column: auto; }
+    .gcx-modes button, .gcx-toolbar-actions button { min-height: 44px; }
+  }
   @media (max-width: 560px) {
     .gcx-shell { border-radius: 16px; }
-    .gcx-settings-row { padding: 16px 16px 0; }
     .gcx-voice-view { padding: 24px 16px 12px; }
     .gcx-chat-view { padding: 18px 16px 14px; }
-    .gcx-toolbar { grid-template-columns: 1fr; justify-items: center; padding: 18px 16px; gap: 16px; }
-    .gcx-toolbar-actions { grid-column: auto; flex-wrap: wrap; gap: 2px; }
-    .gcx-demo .gcx-toolbar-actions button { padding-inline: 8px; font-size: 0.8rem; white-space: nowrap; }
-    .gcx-agent { justify-content: center; }
     #error { margin: 0 16px 14px; }
     .gcx-help-panel { padding: 22px 18px; }
     .gcx-diagnostics { padding: 16px; }
@@ -658,6 +671,14 @@
     });
     historyClear.addEventListener('click',()=>{if(!window.confirm(t('histConfirm')))return;chatHistory().clear();closeSession();renderHistory();renderLive();historyToggle.focus({preventScroll:true});});
     wide.addEventListener('change',()=>showHistory(wide.matches));
+    // No celular, histórico e ajuda sobem para o topo e o mudo fica ao lado do botão de desligar.
+    const phone=window.matchMedia('(max-width: 759px)');
+    function placeControls(){
+      const actions=document.querySelector('.gcx-toolbar-actions'), settings=document.querySelector('.gcx-settings-row'), help=document.getElementById('help-toggle');
+      if(phone.matches){settings.prepend(historyToggle);settings.append(help);document.querySelector('.gcx-call-switch').append(mute);}
+      else{actions.prepend(mute);actions.append(help,historyToggle);}
+    }
+    placeControls();phone.addEventListener('change',placeControls);
     // O módulo do histórico carrega com defer, antes deste evento.
     document.addEventListener('DOMContentLoaded',()=>showHistory(wide.matches));
 

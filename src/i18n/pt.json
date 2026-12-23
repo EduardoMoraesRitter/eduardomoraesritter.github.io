@@ -258,7 +258,7 @@
   "gecx.how.s5.title": "Quando chamar uma pessoa",
   "gecx.how.s5.text": "O agente encaminha quando o colaborador pede uma pessoa, quando a mesma tarefa falha duas vezes ou quando a identidade não é confirmada.",
   "gecx.how.s6.title": "Idioma escolhido no início",
-  "gecx.how.s6.text": "O assistente pergunta o idioma na primeira resposta: português de Portugal, inglês ou espanhol. O seletor desta página envia a mesma escolha como instrução da conversa. Ele não troca o modelo de voz nem funciona como tradutor.",
+  "gecx.how.s6.text": "O assistente responde no idioma em que a pessoa falar e troca se ela trocar. Por voz, a qualidade depende dos idiomas que o Google suporta. O seletor desta página envia a mesma escolha como instrução da conversa. Ele não troca o modelo de voz nem funciona como tradutor.",
   "gecx.arch.title": "Arquitetura",
   "gecx.arch.lead": "O navegador pede um token ao broker e abre uma sessão no CES. Dentro dessa sessão, o agente de entrada escolhe o especialista, os especialistas chamam as ferramentas, e um deles cuida da passagem para uma pessoa.",
   "gecx.arch.alt": "Fluxo do navegador até o assistente, e do assistente até as FAQs, as ferramentas de conta e chamado e o transbordo humano.",
@@ -310,7 +310,7 @@
   "gecx.demo.limit": "Limite por chamada: 4 minutos",
 
   "gecx.help.h1": "Comece uma conversa",
-  "gecx.help.p1": "Clique no telefone e permita o acesso ao microfone, ou mude para Chat. Experimente: “Português. Quero ver os meus tickets.” Quando ele pedir a identificação, use o número 10001 e o nome Ana. Use fones para evitar eco.",
+  "gecx.help.p1": "Clique no telefone e permita o acesso ao microfone, ou mude para Chat. Experimente: “Quero ver os meus tickets.” Quando ele pedir a identificação, use o número 10001 e o nome Ana. Use fones para evitar eco.",
   "gecx.help.h2": "Explore o assistente",
   "gecx.help.p2": "Peça ajuda com a VPN, abra um chamado ou peça para repor o MFA. O código de verificação de teste é 123456. A passagem para um técnico é simulada.",
   "gecx.help.h3": "Microfone e ligação são coisas diferentes",

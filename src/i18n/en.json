@@ -258,7 +258,7 @@
   "gecx.how.s5.title": "When to call a person",
   "gecx.how.s5.text": "The agent hands over when the employee asks for a person, when the same task fails twice or when the identity cannot be confirmed.",
   "gecx.how.s6.title": "Language chosen at the start",
-  "gecx.how.s6.text": "The assistant asks for the language in its first answer: European Portuguese, English or Spanish. The selector on this page sends the same choice as a conversation instruction. It does not change the voice model and it is not a translator.",
+  "gecx.how.s6.text": "The assistant answers in the language the person speaks and switches when they do. By voice, quality depends on the languages Google supports. The selector on this page sends the same choice as a conversation instruction. It does not change the voice model and it is not a translator.",
   "gecx.arch.title": "Architecture",
   "gecx.arch.lead": "The browser asks the broker for a token and opens a session on CES. Inside that session, the front agent picks the specialist, the specialists call the tools, and one of them handles the handoff to a person.",
   "gecx.arch.alt": "Flow from the browser to the assistant, and from the assistant to the FAQs, the account and ticket tools and the human handoff.",
