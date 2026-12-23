@@ -84,7 +84,9 @@ codes sob perdas aleatórias. O objetivo da v4 é o reenvio direcionado.
 
 ## Supabase
 
-Projeto dedicado: `farol4` (`jabjrarpaukcmouhqqrz`), região `sa-east-1`.
+Projeto dedicado: `farol4` (`wkqxhzgckxlqmwbtlyeh`), organização `influo.me`, região
+West EU (Ireland). Usado também pelo Farol 3 e pelo Papel. Em 23/12/2026 substituiu
+o projeto `jabjrarpaukcmouhqqrz`, bloqueado com erro 402 (`exceed_egress_quota`).
 O arquivo `config.json` contém apenas URL e chave pública. Não há tabela de
 arquivos, upload do conteúdo nem chave secret/service_role no frontend.
 
