@@ -7,6 +7,7 @@
 <script is:inline defer src="/gemini-cx-demo/diagnostics.js"></script>
 <script is:inline defer src="/gemini-cx-demo/session-auth.js"></script>
 <script is:inline defer src="/gemini-cx-demo/ringback.js"></script>
+<script is:inline defer src="/gemini-cx-demo/typing.js"></script>
 <script is:inline defer src="/gemini-cx-demo/history.js"></script>
 <script is:inline defer src="https://www.gstatic.com/chat-messenger/sdk/prod/latest/chat-messenger.js"></script>
 <link rel="stylesheet" href="https://www.gstatic.com/chat-messenger/sdk/prod/latest/themes/chat-messenger-default.css" />
@@ -532,6 +533,13 @@
     let journal, pendingStart=false, phase='idle', connectTimer, hasSession=false, preferenceSent=false;
     let lastEnd={kind:'none',at:0}, pendingResponseAt=0, chatBusy=false, chatGeneration=0, chatResponseCount=0, chatTimer;
     let lastErrorDetail=null;
+    // Toque de chamada: enquanto soa (ringHeld), o microfone fica mudo para não o captar.
+    let ringHeld=false, ringAt=0, greeted=false, greetTimer, silenceTimer, greetingEcho='';
+    const greetings={auto:'Olá','pt-BR':'Olá','en-US':'Hello','es-ES':'Hola'};
+    // Som de teclado na espera. holdAt: o assistente disse "um momento" e ainda vai responder.
+    let typing, holdAt=0, loudAt=0;
+    const holding=text=>text.length<80&&!text.includes('?')&&/\b(momento|instante|segundo|moment|second)\b/i.test(text);
+    const flat=text=>String(text).replace(/\s+/g,' ').trim();
     const preferences={
       'pt-BR':'Please conduct this conversation in European Portuguese (Portugal).',
       'en-US':'Please conduct this conversation in English (United States).',
@@ -736,6 +744,7 @@
         let rms=0;
         if(meterAnalyser&&!muted){meterAnalyser.getFloatTimeDomainData(meterSamples);for(const n of meterSamples)rms+=n*n;rms=Math.sqrt(rms/meterSamples.length);}
         if(rms>.007)userAt=now;
+        if(rms>.03)loudAt=now;
         const userSpeaking=!muted&&userAt>0&&now-userAt<350;
         const assistantSpeaking=outputAt>0&&now-outputAt<250;
         const voiceEnergy=Math.min(1,Math.sqrt(rms)*3.3);
@@ -743,8 +752,11 @@
         meterUser.style.setProperty('--level',voiceEnergy.toFixed(3));meterAgent.style.setProperty('--level',incoming.toFixed(3));
         // Avisa só se nada chegou desde o início: microfone errado ou desligado.
         if(rms>.001){heard=true;micSilent.textContent='';}
-        if(!connected||muted)listeningFrom=now;
+        if(!connected||muted||ringHeld)listeningFrom=now;
         else if(!heard&&meterAnalyser&&!micSilent.textContent&&now-(listeningFrom||=now)>5000)micSilent.textContent=t('micSilent')+' '+(stream.getAudioTracks()[0]?.label||'?');
+        const waited=pendingResponseAt?Date.now()-pendingResponseAt:0, held=holdAt?Date.now()-holdAt:0;
+        const working=(waited>1500&&waited<20000)||(held>0&&held<15000&&now-outputAt>400);
+        if(connected&&!ringHeld&&working&&!assistantSpeaking&&now-loudAt>600)typing?.wait(0);else typing?.stop();
         const breath=connected&&!muted ? .055+Math.sin(now/600)*.025 : 0;
         const target=Math.max(voiceEnergy,incoming,breath);
         smoothLevel+=(target-smoothLevel)*(target>smoothLevel ? .4 : .15);
@@ -754,14 +766,14 @@
         const activity=assistantSpeaking?'speaking':muted?'muted':userSpeaking?'hearing':waiting?'waiting':'listening';
         if(orbWrap.dataset.activity!==activity){
           orbWrap.dataset.activity=activity;
-          if(connected)status.textContent=assistantSpeaking?(muted?t('speakingMuted'):t('speaking')):muted?t('muted'):userSpeaking?t('hearing'):waiting?t('waiting'):t('listening');
+          if(connected&&!ringHeld)status.textContent=assistantSpeaking?(muted?t('speakingMuted'):t('speaking')):muted?t('muted'):userSpeaking?t('hearing'):waiting?t('waiting'):t('listening');
         }
       }
       meterFrame=requestAnimationFrame(paint);
     }
     function finish(message=t('ended'),kind='user') {
       if(!active)return;
-      ringback?.stop();lastEnd={kind,at:Date.now()};active=false;connected=false;phase='idle';generation+=1;
+      ringback?.stop();typing?.close();holdAt=0;loudAt=0;ringHeld=false;greetingEcho='';clearTimeout(greetTimer);clearTimeout(silenceTimer);lastEnd={kind,at:Date.now()};active=false;connected=false;phase='idle';generation+=1;
       clearInterval(tick);clearTimeout(limit);clearTimeout(connectTimer);tick=undefined;pendingResponseAt=0;stopMeter();
       record('call-ended',{kind});
       try{messenger.presenter?.terminateBidiClient?.();}catch{/* Always release our microphone tracks. */}
@@ -788,12 +800,27 @@
     async function prepareSession(){
       await waitForToken(hasSession);hasSession=true;preferenceSent=false;chatHistory()?.begin();renderLive();record('session-ready');
     }
-    async function applyVoicePreference(){
-      if(!active||!connected||!mediaStream||preferenceSent)return;
-      preferenceSent=true;
-      if(!preferences[language.value])return;
-      record('language-preference');pendingResponseAt=Date.now();
-      try{await messenger.sendQuery(preferences[language.value]);}catch(failure){showError(failure);}
+    function applyMic(){mediaStream?.getAudioTracks().forEach(track=>track.enabled=!muted&&!ringHeld);}
+    function answerRing(){
+      if(!ringHeld)return;
+      const attempt=generation;
+      ringback.answer(()=>{
+        if(attempt!==generation)return;
+        ringHeld=false;applyMic();orbWrap.dataset.activity='';
+        if(connected)status.textContent=muted?t('muted'):t('listening');
+      });
+    }
+    // O assistente cumprimenta primeiro. A resposta leva cerca de 1,2 s, por isso o pedido sai aos 1,9 s de toque.
+    function greet(){
+      if(!active||!connected||!mediaStream||greeted)return;
+      greeted=true;const attempt=generation;
+      greetTimer=setTimeout(async()=>{
+        if(attempt!==generation)return;
+        const text=[greetings[language.value],preferences[language.value]].filter(Boolean).join('\n\n');
+        greetingEcho=flat(text);preferenceSent=true;record('greeting-request');
+        silenceTimer=setTimeout(answerRing,8000);
+        try{await messenger.sendQuery(text);}catch(failure){if(attempt===generation)showError(failure);}
+      },Math.max(0,1900-(Date.now()-ringAt)));
     }
     function initialize(){
       if(ready)return;
@@ -817,7 +844,7 @@
       pendingStart=true;phase='preparing';lastEnd={kind:'none',at:0};
       active=true;muted=false;start.hidden=true;stop.hidden=false;stop.focus({preventScroll:true});
       orb.dataset.active='true';const attempt=++generation;
-      controls();record('call-start');(ringback||=window.GecxRingback?.create())?.start();status.textContent=t('preparingCall');transcript.textContent=t('micPrompt');timer.textContent='';
+      controls();record('call-start');(ringback||=window.GecxRingback?.create())?.start();(typing||=window.GecxTyping?.create())?.prime();ringAt=Date.now();ringHeld=Boolean(ringback?.ringing);greeted=false;greetingEcho='';status.textContent=t('preparingCall');transcript.textContent=t('micPrompt');timer.textContent='';
       connectTimer=setTimeout(()=>{if(active&&attempt===generation)showError({kind:'connect-timeout'});},45000);
       try{
         await prepareSession();
@@ -829,9 +856,9 @@
         const stream=await messenger.presenter.toggleBidiSession(true,{audioDeviceId:'default'});
         if(attempt!==generation||!active){stream?.getTracks().forEach(track=>track.stop());if(!active)messenger.presenter?.terminateBidiClient?.();return;}
         if(!stream){showError({kind:'empty-stream'});return;}
-        mediaStream=stream;startMeter(stream);mute.hidden=false;mute.setAttribute('aria-pressed','false');mute.setAttribute('aria-label',t('muteOn'));mute.title=t('muteOn');document.getElementById('mute-slash').setAttribute('hidden','');
+        mediaStream=stream;applyMic();startMeter(stream);mute.hidden=false;mute.setAttribute('aria-pressed','false');mute.setAttribute('aria-label',t('muteOn'));mute.title=t('muteOn');document.getElementById('mute-slash').setAttribute('hidden','');
         stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(active&&mediaStream===stream)showError({name:'NotReadableError'});}));
-        await applyVoicePreference();
+        greet();
       }catch(failure){if(attempt===generation)showError(failure);}
       finally{pendingStart=false;controls();}
     }
@@ -839,14 +866,14 @@
     stop.addEventListener('click',()=>{const pending=pendingStart;finish();if(pending)presentError({kind:'pending-cancel'});else clearError();});
     mute.addEventListener('click',()=>{
       if(!active||!mediaStream)return;
-      muted=!muted;mediaStream.getAudioTracks().forEach(track=>track.enabled=!muted);
+      muted=!muted;applyMic();
       record(muted?'microphone-muted':'microphone-unmuted');
       mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?t('muteOff'):t('muteOn'));mute.title=mute.getAttribute('aria-label');
-      document.getElementById('mute-slash').toggleAttribute('hidden',!muted);orb.dataset.muted=String(muted);orbWrap.dataset.activity='';status.textContent=muted?t('muted'):t('listening');
+      document.getElementById('mute-slash').toggleAttribute('hidden',!muted);orb.dataset.muted=String(muted);orbWrap.dataset.activity='';status.textContent=ringHeld?t('connecting'):muted?t('muted'):t('listening');
     });
     messenger.addEventListener('chat-messenger-connect-bidi',()=>{
       if(!active||phase==='preparing')return;
-      connected=true;phase='connected';clearTimeout(connectTimer);ringback?.answer();record('connected');status.textContent=t('listening');transcript.textContent=t('micActive');
+      connected=true;phase='connected';clearTimeout(connectTimer);record('connected');status.textContent=ringHeld?t('connecting'):t('listening');transcript.textContent=t('micActive');
       if(!tick){
         startedAt=Date.now();timer.textContent='0:00';
         limit=setTimeout(()=>finish(t('limitReached'),'limit'),240000);
@@ -856,15 +883,18 @@
           if(s>=240)finish(t('limitReached'),'limit');
         },1000);
       }
-      applyVoicePreference();
+      greet();
     });
     function responseArrived(){pendingResponseAt=0;if(error.dataset.kind==='response-timeout')clearError();}
-    messenger.addEventListener('chat-messenger-bidi-transcript-updated',({detail})=>{if(active&&detail?.transcript){transcript.textContent=t('you')+': '+detail.transcript;remember('user',detail.transcript,'voice');pendingResponseAt=Date.now();}});
-    messenger.addEventListener('chat-messenger-bidi-utterance-updated',({detail})=>{if(active&&detail?.utterance){transcript.textContent=detail.utterance;remember('agent',detail.utterance,'voice');responseArrived();}});
+    messenger.addEventListener('chat-messenger-bidi-transcript-updated',({detail})=>{if(active&&detail?.transcript){
+      // O cumprimento automático não é fala do utilizador.
+      if(flat(detail.transcript)===greetingEcho)return;
+      transcript.textContent=t('you')+': '+detail.transcript;remember('user',detail.transcript,'voice');pendingResponseAt=Date.now();holdAt=0;typing?.stop();}});
+    messenger.addEventListener('chat-messenger-bidi-utterance-updated',({detail})=>{if(active&&detail?.utterance){greetingEcho='';transcript.textContent=detail.utterance;remember('agent',detail.utterance,'voice');responseArrived();holdAt=holding(detail.utterance)?Date.now():0;}});
     messenger.addEventListener('chat-messenger-audio-playback-payload',({detail})=>{
       if(!active||!detail?.audio?.length)return;
       const mean=detail.audio.reduce((sum,n)=>sum+n,0)/detail.audio.length;
-      outputLevel=Math.min(1,Math.sqrt(mean/100)*1.8);if(mean>1.5){ringback?.stop();outputAt=performance.now();responseArrived();}
+      outputLevel=Math.min(1,Math.sqrt(mean/100)*1.8);if(mean>1.5){typing?.stop();clearTimeout(silenceTimer);answerRing();outputAt=performance.now();responseArrived();}
     });
     messenger.addEventListener('chat-messenger-disconnect-bidi',()=>{
       record('disconnected');if(!active||phase==='preparing')return;

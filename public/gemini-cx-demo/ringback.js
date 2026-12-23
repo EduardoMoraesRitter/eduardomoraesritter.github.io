@@ -1,6 +1,7 @@
-// Som de "a chamar" enquanto a ligação não é atendida. Tom de Portugal: 425 Hz, 1 s de som e 5 s de pausa.
+// Som de "a chamar" enquanto a ligação não é atendida: toque duplo, como um telefone, em ciclos de 2 s.
 (function(root){
-  const TONE=1, CYCLE=6, VOLUME=.12, MIN=1200;
+  // VOLUME vale por oscilador (pico somado .3). MIN: os 50 ms de arranque mais dois toques duplos.
+  const TONE=.4, BURSTS=[0,.6], CYCLE=2, VOLUME=.15, MIN=3050;
   function create(Context=root.AudioContext||root.webkitAudioContext,now=()=>Date.now()){
     let context, startedAt=0, waiting;
     function silence(){
@@ -15,22 +16,24 @@
         if(!Context)return;
         try{
           context=new Context();context.resume?.().catch(()=>{});
-          const tone=context.createOscillator(), gain=context.createGain(), from=context.currentTime+.05;
-          tone.frequency.value=425;gain.gain.value=0;
-          // A chamada desiste aos 45 s: dez toques sobram.
-          for(let i=0;i<10;i++){
-            const at=from+i*CYCLE;
+          const gain=context.createGain(), from=context.currentTime+.05;
+          gain.gain.value=0;
+          // A chamada desiste aos 45 s: 24 ciclos (48 s) sobram.
+          for(let i=0;i<24;i++)for(const burst of BURSTS){
+            const at=from+i*CYCLE+burst;
             gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(VOLUME,at+.02);
             gain.gain.setValueAtTime(VOLUME,at+TONE-.02);gain.gain.linearRampToValueAtTime(0,at+TONE);
           }
-          tone.connect(gain);gain.connect(context.destination);tone.start(from);startedAt=now();
+          gain.connect(context.destination);
+          for(const frequency of [400,450]){const tone=context.createOscillator();tone.frequency.value=frequency;tone.connect(gain);tone.start(from);}
+          startedAt=now();
         }catch{silence();/* Sem som, a ligação continua. */}
       },
-      // Atendida: se ligou depressa demais, deixa o primeiro toque terminar.
-      answer(){
+      // Atendida: se ligou depressa demais, deixa os dois primeiros toques terminarem.
+      answer(done){
         if(!context||waiting)return;
-        const left=MIN-(now()-startedAt);
-        if(left>0)waiting=setTimeout(silence,left);else silence();
+        const end=()=>{silence();done?.();}, left=MIN-(now()-startedAt);
+        if(left>0)waiting=setTimeout(end,left);else end();
       },
       stop:silence,
     };
